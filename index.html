@@ -134,11 +134,10 @@
   .phone-notch{position:absolute;top:9px;left:50%;transform:translateX(-50%);width:9px;height:9px;border-radius:50%;background:#000;box-shadow:0 0 0 1.5px rgba(244,241,234,.1);z-index:2;}
   .screen-caption{font-family:var(--font-mono);font-size:12px;color:var(--ink-dim);text-align:center;max-width:190px;line-height:1.4;}
 
-  /* ---- Hero phone: a live, looping illustration (not a real screenshot) -- a
-     measurement line redraws itself and a GPS point pulses, standing in for
-     the app actually being used in the field. ---------------------------------*/
-  .hero-anim-screen{background:linear-gradient(160deg,#23301f,#1a2a33 55%,#162019);}
-  .hero-anim-bg{position:absolute;inset:0;width:100%;height:100%;}
+  /* ---- Hero phone: a real on-device screenshot (Block Model) with a light animated
+     overlay on top -- drifting topo contours and a pulsing GPS point -- so the hero
+     stays honest about what the app looks like while still feeling alive. ----------*/
+  .hero-anim-overlay{position:absolute;inset:0;width:100%;height:100%;}
   .phone-chip-top{position:absolute;top:12px;left:12px;right:12px;display:flex;justify-content:space-between;}
   .hero-chip{width:30px;height:30px;border-radius:9px;}
   .hero-chip.dark{background:rgba(20,18,16,.82);border:1px solid rgba(244,241,234,.15);}
@@ -147,10 +146,8 @@
   @media (prefers-reduced-motion:no-preference){
     .contour-drift{animation:contourDrift 18s ease-in-out infinite;}
     @keyframes contourDrift{0%,100%{transform:translateX(0);}50%{transform:translateX(-14px);}}
-    .measure-line{stroke-dasharray:420;stroke-dashoffset:420;animation:drawLine 4s cubic-bezier(.4,0,.2,1) infinite;}
-    @keyframes drawLine{0%{stroke-dashoffset:420;opacity:0;}8%{opacity:1;}55%{stroke-dashoffset:0;opacity:1;}80%{stroke-dashoffset:0;opacity:1;}100%{stroke-dashoffset:420;opacity:0;}}
-    .gps-ring{transform-origin:205px 140px;animation:gpsPulse 2.4s ease-out infinite;}
-    @keyframes gpsPulse{0%{r:7;opacity:.9;}100%{r:22;opacity:0;}}
+    .gps-ring{transform-origin:150px 230px;animation:gpsPulse 2.4s ease-out infinite;}
+    @keyframes gpsPulse{0%{r:7;opacity:.9;}100%{r:24;opacity:0;}}
     .hero-chip.accent{animation:chipPulse 2.4s ease-in-out infinite;}
     @keyframes chipPulse{0%,100%{opacity:1;}50%{opacity:.55;}}
   }
@@ -220,24 +217,21 @@
       </div>
       <div class="phone-wrap reveal reveal-delay-1">
         <div class="phone-mock">
-          <div class="phone-screen hero-anim-screen">
-            <svg class="hero-anim-bg" viewBox="0 0 240 460" preserveAspectRatio="none" aria-hidden="true">
-              <g class="contour-drift" fill="none" stroke="rgba(244,241,234,0.18)" stroke-width="1">
-                <path d="M-20 120 C 50 90,110 150,230 110 S 410 70,480 110"/>
-                <path d="M-20 170 C 60 140,120 200,240 160 S 420 120,490 160"/>
-                <path d="M-20 220 C 70 190,130 250,240 210 S 430 170,500 210"/>
+          <div class="phone-screen">
+            <img src="screenshots/geoblock.jpg" alt="Tampilan Block Model GEORIVAL di HP sungguhan" width="560" height="1213">
+            <svg class="hero-anim-overlay" viewBox="0 0 240 460" preserveAspectRatio="none" aria-hidden="true">
+              <g class="contour-drift" fill="none" stroke="rgba(244,241,234,0.4)" stroke-width="1">
+                <path d="M-20 90 C 50 60,110 120,230 80 S 410 40,480 80"/>
+                <path d="M-20 400 C 60 370,120 430,240 390 S 420 350,490 390"/>
               </g>
-              <polyline class="measure-line" points="40,380 70,300 95,320 130,230 170,250 205,140" fill="none" stroke="#ec3013" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
-              <circle cx="95" cy="320" r="4.5" fill="#f4f1ea" stroke="#141210" stroke-width="1.5"/>
-              <circle cx="130" cy="230" r="4.5" fill="#4c8dff" stroke="#141210" stroke-width="1.5"/>
-              <circle class="gps-ring" cx="205" cy="140" r="7" fill="none" stroke="#ec3013" stroke-width="2"/>
-              <circle cx="205" cy="140" r="7" fill="#ec3013" stroke="#141210" stroke-width="2"/>
+              <circle class="gps-ring" cx="150" cy="230" r="7" fill="none" stroke="#ec3013" stroke-width="2"/>
+              <circle cx="150" cy="230" r="6" fill="#ec3013" stroke="#141210" stroke-width="2"/>
             </svg>
             <div class="phone-chip-top">
               <div class="hero-chip dark"></div>
               <div class="hero-chip accent"></div>
             </div>
-            <div class="hero-data-chip">Jarak: 184.6 m &nbsp;&middot;&nbsp; 4 titik tersimpan</div>
+            <div class="hero-data-chip">Block Model aktif &nbsp;&middot;&nbsp; 18 lubang bor</div>
           </div>
         </div>
       </div>
