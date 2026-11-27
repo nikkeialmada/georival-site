@@ -157,7 +157,9 @@
   .cta-inner{max-width:620px;margin:0 auto;}
   .cta h2{font-weight:700;font-size:clamp(26px,3vw,36px);margin-bottom:16px;letter-spacing:-0.01em;}
   .cta p{color:var(--ink-dim);font-size:16px;line-height:1.6;margin-bottom:32px;}
-  .play-caption{display:flex;align-items:center;justify-content:center;gap:7px;margin-top:16px;font-family:var(--font-mono);font-size:12.5px;color:var(--ink-dim);}
+  .play-badge-link{display:inline-block;line-height:0;transition:transform .15s ease,opacity .15s ease;}
+  .play-badge-link:hover{transform:translateY(-1px);opacity:.92;}
+  .play-badge-link img{display:block;height:56px;width:auto;}
   .contact-divider{display:flex;align-items:center;gap:14px;margin:40px 0 20px;color:var(--ink-faint);font-family:var(--font-mono);font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;}
   .contact-divider::before,.contact-divider::after{content:"";flex:1;height:1px;background:var(--border);}
   .contact-row{display:flex;flex-wrap:wrap;justify-content:center;gap:14px;}
@@ -362,11 +364,9 @@
   <div class="cta-inner">
     <h2>Siap memetakan lapangan Anda?</h2>
     <p>Unduh GEORIVAL dan mulai kelola data geospasial Anda dari satu genggaman.</p>
-    <a class="btn btn-solid" href="https://play.google.com/store/apps/details?id=com.georival.georival_dashboard" target="_blank" rel="noopener">Unduh Aplikasi GEORIVAL</a>
-    <div class="play-caption">
-      <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 2.5v19a1 1 0 0 0 1.5.87l14-9.5a1 1 0 0 0 0-1.74l-14-9.5A1 1 0 0 0 3 2.5z"/></svg>
-      Tersedia di Google Play
-    </div>
+    <a class="play-badge-link" href="https://play.google.com/store/apps/details?id=com.georival.georival_dashboard" target="_blank" rel="noopener">
+      <img src="google-play-badge.png" alt="Unduh GEORIVAL di Google Play" width="226" height="67">
+    </a>
 
     <div class="contact-divider"><span>Butuh bantuan langsung?</span></div>
     <div class="contact-row">
