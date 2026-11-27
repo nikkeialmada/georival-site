@@ -132,6 +132,20 @@
   .type-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:40px;}
   .type-sample{color:var(--ink-dim);font-size:14px;line-height:1.5;}
 
+  /* ---- Screenshot gallery: real on-device captures, framed like a phone -------*/
+  .screens-scroll{display:flex;gap:28px;overflow-x:auto;padding:8px 4px 28px;margin:0 -4px;scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch;}
+  .screens-scroll::-webkit-scrollbar{height:7px;}
+  .screens-scroll::-webkit-scrollbar-track{background:transparent;}
+  .screens-scroll::-webkit-scrollbar-thumb{background:var(--border-strong);border-radius:4px;}
+  .screen-item{flex:0 0 auto;scroll-snap-align:start;display:flex;flex-direction:column;align-items:center;gap:14px;width:190px;}
+  .phone-mock{position:relative;width:190px;aspect-ratio:560/1213;border-radius:30px;background:linear-gradient(160deg,#302d29,#0a0908 65%);padding:8px;box-shadow:0 20px 45px rgba(0,0,0,.5),inset 0 0 0 1px rgba(244,241,234,.06);}
+  .phone-mock::before{content:"";position:absolute;right:-2px;top:26%;width:3px;height:58px;background:#0a0908;border-radius:2px 0 0 2px;}
+  .phone-mock::after{content:"";position:absolute;left:-2px;top:18%;width:3px;height:42px;background:#0a0908;border-radius:0 2px 2px 0;}
+  .phone-screen{position:relative;width:100%;height:100%;border-radius:22px;overflow:hidden;background:#000;}
+  .phone-screen img{width:100%;height:100%;object-fit:cover;object-position:top;display:block;}
+  .phone-notch{position:absolute;top:9px;left:50%;transform:translateX(-50%);width:9px;height:9px;border-radius:50%;background:#000;box-shadow:0 0 0 1.5px rgba(244,241,234,.1);z-index:2;}
+  .screen-caption{font-family:var(--font-mono);font-size:12px;color:var(--ink-dim);text-align:center;max-width:190px;line-height:1.4;}
+
   /* ---- CTA / footer ----------------------------------------------------------*/
   .cta{text-align:center;}
   .cta-inner{max-width:620px;margin:0 auto;}
@@ -157,6 +171,7 @@
       </div>
       <div class="navlinks">
         <a class="navlink" href="#fitur">Fitur</a>
+        <a class="navlink" href="#tampilan">Tampilan</a>
         <a class="navlink" href="#alur">Cara Kerja</a>
         <a class="navlink" href="#palet">Palet &amp; Tipografi</a>
         <a class="btn btn-solid btn-sm" href="#kontak">Unduh Aplikasi</a>
@@ -263,6 +278,52 @@
       <div class="feature-icon red"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3h7v7"/><path d="M21 3l-9 9"/><path d="M5 5h5v2H7v10h10v-3h2v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2z"/></svg></div>
       <h3>Export Multi-format</h3>
       <p>Simpan hasil ukur, catatan, dan lapisan sebagai DXF, KML, GeoJSON, atau CSV &mdash; siap dipakai di software lain.</p>
+    </div>
+  </div>
+</section>
+
+<section id="tampilan" class="wrap gutter">
+  <div class="section-head">
+    <div class="eyebrow">LANGSUNG DARI LAPANGAN</div>
+    <h2>Begini tampilannya di HP sungguhan.</h2>
+    <p>Semua tangkapan layar di bawah ini diambil langsung dari aplikasi GEORIVAL yang berjalan &mdash; bukan rekaan.</p>
+  </div>
+  <div class="screens-scroll">
+    <div class="screen-item">
+      <div class="phone-mock"><div class="phone-screen"><img src="screenshots/home.jpg" alt="Dashboard utama GEORIVAL" loading="lazy" width="560" height="1213"><div class="phone-notch" aria-hidden="true"></div></div></div>
+      <div class="screen-caption">Dashboard Utama</div>
+    </div>
+    <div class="screen-item">
+      <div class="phone-mock"><div class="phone-screen"><img src="screenshots/geoblock.jpg" alt="Block Model dengan visualisasi grade di GeoBlock" loading="lazy" width="560" height="1213"><div class="phone-notch" aria-hidden="true"></div></div></div>
+      <div class="screen-caption">Block Model &amp; Grade</div>
+    </div>
+    <div class="screen-item">
+      <div class="phone-mock"><div class="phone-screen"><img src="screenshots/geoblock-section.jpg" alt="Penampang section dengan log drillhole" loading="lazy" width="560" height="1213"><div class="phone-notch" aria-hidden="true"></div></div></div>
+      <div class="screen-caption">Penampang &amp; Log Drillhole</div>
+    </div>
+    <div class="screen-item">
+      <div class="phone-mock"><div class="phone-screen"><img src="screenshots/geopdf.jpg" alt="Peta GeoPDF georeferensi di atas citra satelit" loading="lazy" width="560" height="1213"><div class="phone-notch" aria-hidden="true"></div></div></div>
+      <div class="screen-caption">GeoPDF Georeferensi</div>
+    </div>
+    <div class="screen-item">
+      <div class="phone-mock"><div class="phone-screen"><img src="screenshots/import.jpg" alt="Lapisan DXF IUP, PPKH, dan Jalan Tambang hasil impor" loading="lazy" width="560" height="1213"><div class="phone-notch" aria-hidden="true"></div></div></div>
+      <div class="screen-caption">Impor DXF: IUP, PPKH, Jalan Tambang</div>
+    </div>
+    <div class="screen-item">
+      <div class="phone-mock"><div class="phone-screen"><img src="screenshots/geomap.jpg" alt="GeoMap satelit dengan lokasi pengguna" loading="lazy" width="560" height="1213"><div class="phone-notch" aria-hidden="true"></div></div></div>
+      <div class="screen-caption">GeoMap Satelit &amp; Lokasi</div>
+    </div>
+    <div class="screen-item">
+      <div class="phone-mock"><div class="phone-screen"><img src="screenshots/geomap-tiff.jpg" alt="Citra TIFF yang diimpor menyatu dengan basemap satelit" loading="lazy" width="560" height="1213"><div class="phone-notch" aria-hidden="true"></div></div></div>
+      <div class="screen-caption">Impor Citra TIFF</div>
+    </div>
+    <div class="screen-item">
+      <div class="phone-mock"><div class="phone-screen"><img src="screenshots/produktivitas.jpg" alt="Menu kalkulator Produktivitas" loading="lazy" width="560" height="1213"><div class="phone-notch" aria-hidden="true"></div></div></div>
+      <div class="screen-caption">Kalkulator Produktivitas</div>
+    </div>
+    <div class="screen-item">
+      <div class="phone-mock"><div class="phone-screen"><img src="screenshots/cycletime.jpg" alt="Stopwatch Cycle Time untuk loading dan hauling" loading="lazy" width="560" height="1213"><div class="phone-notch" aria-hidden="true"></div></div></div>
+      <div class="screen-caption">Cycle Time Lapangan</div>
     </div>
   </div>
 </section>
