@@ -144,6 +144,10 @@
      absurdly tall (phone-shaped frame nested inside an already-narrow screen) -- shorter here
      so it doesn't dominate the whole first scroll of the page. */
   @media (max-width:680px){
+    /* .phone-wrap's flex-basis of 420px doesn't shrink (flex-shrink:0) once wrapped to its own
+       row on a phone narrower than that -- it overflowed the row instead of centering, which is
+       why the whole demo looked shoved off to one edge instead of sitting in the middle. */
+    .phone-wrap{flex:1 1 100%;width:100%;}
     .phone-wrap .phone-mock-demo{aspect-ratio:3/4;width:min(380px,88vw);}
     .hero-grid{gap:36px;}
   }
