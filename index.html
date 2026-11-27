@@ -89,13 +89,7 @@
   .hero-ctas{display:flex;flex-wrap:wrap;gap:14px;}
 
   .phone-wrap{flex:0 0 300px;display:flex;justify-content:center;min-width:0;}
-  .phone{width:min(280px,72vw);aspect-ratio:1/2;border-radius:30px;background:var(--panel);border:1px solid var(--border);box-shadow:0 30px 70px rgba(0,0,0,.5);padding:14px;display:flex;flex-direction:column;gap:10px;}
-  .phone-screen{flex:1;border-radius:18px;background:linear-gradient(160deg,#23301f,#1a2a33 55%,#162019);position:relative;overflow:hidden;}
-  .phone-chip-top{position:absolute;top:12px;left:12px;right:12px;display:flex;justify-content:space-between;}
-  .phone-icon{width:34px;height:34px;border-radius:9px;}
-  .phone-icon.dark{background:rgba(20,18,16,.82);border:1px solid rgba(244,241,234,.15);}
-  .phone-icon.accent{background:var(--accent);}
-  .phone-chip-bottom{position:absolute;bottom:12px;left:12px;right:12px;background:rgba(20,18,16,.88);border:1px solid rgba(244,241,234,.14);border-radius:10px;padding:10px 12px;font-family:var(--font-mono);font-size:11px;}
+  .phone-wrap .phone-mock{width:min(220px,58vw);box-shadow:0 30px 70px rgba(0,0,0,.5),inset 0 0 0 1px rgba(244,241,234,.06);}
 
   /* ---- Sections ------------------------------------------------------------*/
   section{padding-block:96px;}
@@ -207,24 +201,10 @@
         </div>
       </div>
       <div class="phone-wrap reveal reveal-delay-1">
-        <div class="phone">
+        <div class="phone-mock">
           <div class="phone-screen">
-            <svg style="position:absolute;inset:0;width:100%;height:100%;" viewBox="0 0 240 460" preserveAspectRatio="none" aria-hidden="true">
-              <g fill="none" stroke="rgba(244,241,234,0.18)" stroke-width="1">
-                <path d="M-10 120 C 60 90,120 150,240 110"/>
-                <path d="M-10 170 C 70 140,130 200,250 160"/>
-                <path d="M-10 220 C 80 190,140 250,250 210"/>
-              </g>
-              <polyline points="40,380 70,300 95,320 130,230 170,250 205,140" fill="none" stroke="#ec3013" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
-              <circle cx="205" cy="140" r="7" fill="#ec3013" stroke="#141210" stroke-width="2"/>
-              <circle cx="95" cy="320" r="4.5" fill="#f4f1ea" stroke="#141210" stroke-width="1.5"/>
-              <circle cx="130" cy="230" r="4.5" fill="#4c8dff" stroke="#141210" stroke-width="1.5"/>
-            </svg>
-            <div class="phone-chip-top">
-              <div class="phone-icon dark"></div>
-              <div class="phone-icon accent"></div>
-            </div>
-            <div class="phone-chip-bottom">Jarak: 184.6 m &nbsp;&middot;&nbsp; 4 titik tersimpan</div>
+            <img src="screenshots/geoblock.jpg" alt="Tampilan Block Model GEORIVAL di HP sungguhan" width="560" height="1213">
+            <div class="phone-notch" aria-hidden="true"></div>
           </div>
         </div>
       </div>
