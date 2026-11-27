@@ -466,14 +466,18 @@
     zoomControl: false,
     attributionControl: false,
     minZoom: 4,
-    maxZoom: 19
+    maxZoom: 14
   }).setView([-5.1477, 119.4327], 13);
 
   L.control.attribution({prefix:false}).addTo(demoMap);
   L.control.scale({metric:true, imperial:false, position:'bottomleft'}).addTo(demoMap);
-  L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', {
-    attribution: 'Esri, Maxar, Earthstar Geographics',
-    maxZoom: 19
+  // Open data, no API key/account needed: EOX's Sentinel-2 cloudless composite (built from ESA's
+  // open Copernicus Sentinel-2 imagery), unlike Esri's World Imagery which needs a licensed,
+  // domain-scoped key for use outside the app itself. Lower resolution (~10m/px) than Esri's, but
+  // genuinely free for any amount of website traffic.
+  L.tileLayer('https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless-2020_3857/default/g/{z}/{y}/{x}.jpg', {
+    attribution: 'Sentinel-2 cloudless by EOX IT Services GmbH',
+    maxZoom: 14
   }).addTo(demoMap);
 
   // Fonts/layout can still shift the frame's real size right after load -- re-measure once
