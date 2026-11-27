@@ -1,0 +1,363 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>GEORIVAL</title>
+<meta name="description" content="GEORIVAL — aplikasi pemetaan tambang: Block Model, GeoPDF georeferensi, dan GeoMap satelit dalam satu genggaman, tanpa perlu sinyal internet.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+  /* ---- Tokens -----------------------------------------------------------
+     Color: Graphite ground, Signal Red accent (the app's own icon/CTA
+     color), Terrain Green for location/GPS, Survey Blue for measurement
+     data, Parchment for ink. One committed dark world (matches the native
+     app's own UI), not a light/dark toggle.
+     Type: Space Grotesk for display/wordmark, Inter for body/UI text,
+     IBM Plex Mono for coordinates, units and anything numeric.
+     Layout: single-column marketing page — sticky nav, two-up hero with a
+     live phone mockup, an auto-fit feature grid, a 3-step process strip,
+     a public palette/type reference, CTA, footer. -------------------------- */
+  :root{
+    --bg:#141210; --panel:#1c1915; --panel-2:#262119;
+    --border:rgba(244,241,234,.10); --border-strong:rgba(244,241,234,.18);
+    --ink:#f4f1ea; --ink-dim:rgba(244,241,234,.62); --ink-faint:rgba(244,241,234,.42);
+    --accent:#ec3013; --accent-dark:#ae1800; --accent-ink:#141210;
+    --terrain:#6f9a6a; --survey:#4c8dff;
+    --font-display:'Space Grotesk',system-ui,sans-serif;
+    --font-body:'Inter',system-ui,sans-serif;
+    --font-mono:'IBM Plex Mono',ui-monospace,'SFMono-Regular',monospace;
+    color-scheme:dark;
+  }
+
+  *{box-sizing:border-box;}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font-body);line-height:1.5;-webkit-font-smoothing:antialiased;}
+  h1,h2,h3{font-family:var(--font-display);margin:0;text-wrap:balance;}
+  p{margin:0;}
+  a{color:inherit;text-decoration:none;}
+  img,svg{max-width:100%;display:block;}
+  ::selection{background:var(--accent);color:var(--accent-ink);}
+  :focus-visible{outline:2px solid var(--survey);outline-offset:2px;}
+
+  @media (prefers-reduced-motion:no-preference){
+    .reveal{animation:rise .6s ease both;}
+    .reveal-delay-1{animation-delay:.08s;}
+    .reveal-delay-2{animation-delay:.16s;}
+  }
+  @keyframes rise{from{opacity:0;transform:translateY(10px);}to{opacity:1;transform:translateY(0);}}
+
+  .wrap{max-width:1280px;margin:0 auto;width:100%;}
+  .gutter{padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px));}
+  @media (min-width:860px){ .gutter{padding-left:max(5vw,env(safe-area-inset-left,0px));padding-right:max(5vw,env(safe-area-inset-right,0px));} }
+  @media (min-width:1300px){ .gutter{padding-left:max(80px,env(safe-area-inset-left,0px));padding-right:max(80px,env(safe-area-inset-right,0px));} }
+
+  .eyebrow{font-family:var(--font-mono);font-size:12px;letter-spacing:.08em;color:var(--accent);margin-bottom:12px;}
+  .eyebrow.dim{color:var(--ink-dim);}
+
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font-weight:700;font-size:15px;border-radius:4px;padding:14px 26px;border:1px solid transparent;transition:background .15s ease,border-color .15s ease,transform .15s ease;cursor:pointer;}
+  .btn:active{transform:translateY(1px);}
+  .btn-solid{background:var(--accent);color:var(--accent-ink);}
+  .btn-solid:hover{background:#ff4423;}
+  .btn-ghost{border-color:var(--border-strong);color:var(--ink);}
+  .btn-ghost:hover{border-color:var(--accent);color:var(--accent);}
+  .btn-sm{padding:10px 18px;font-size:13px;}
+
+  /* ---- Nav --------------------------------------------------------------- */
+  header{
+    position:sticky;top:env(safe-area-inset-top,0px);z-index:20;
+    background:rgba(20,18,16,.86);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--border);
+  }
+  nav{display:flex;align-items:center;justify-content:space-between;padding-block:18px;gap:16px;}
+  .brand{display:flex;align-items:center;gap:10px;font-family:var(--font-display);font-weight:700;font-size:19px;letter-spacing:-0.01em;flex-shrink:0;}
+  .navlinks{display:flex;align-items:center;gap:32px;}
+  .navlinks a{font-size:14px;font-weight:500;color:var(--ink-dim);white-space:nowrap;}
+  .navlinks a:hover{color:var(--ink);}
+  @media (max-width:760px){ .navlinks .navlink{display:none;} }
+
+  /* ---- Hero ---------------------------------------------------------------*/
+  .hero{position:relative;overflow:hidden;padding-top:max(56px,calc(env(safe-area-inset-top,0px) + 40px));padding-bottom:clamp(64px,8vw,100px);
+    background:radial-gradient(1200px 500px at 85% -10%,rgba(236,48,19,.14),transparent 60%);}
+  .hero-contours{position:absolute;inset:0;width:100%;height:100%;opacity:.5;pointer-events:none;}
+  .hero-grid{position:relative;display:flex;flex-wrap:wrap;gap:56px;align-items:center;}
+  .hero-copy{flex:1 1 480px;min-width:280px;}
+  .badge{display:inline-flex;align-items:center;gap:8px;font-family:var(--font-mono);font-size:12px;letter-spacing:.06em;color:var(--terrain);background:rgba(111,154,106,.12);border:1px solid rgba(111,154,106,.3);padding:6px 12px;border-radius:999px;margin-bottom:22px;}
+  .hero-copy h1{font-weight:700;letter-spacing:-0.02em;font-size:clamp(34px,4.6vw,58px);line-height:1.06;margin-bottom:22px;}
+  .hero-copy h1 em{font-style:normal;color:var(--accent);}
+  .hero-copy p{font-size:17px;line-height:1.65;color:var(--ink-dim);max-width:46ch;margin-bottom:34px;}
+  .hero-ctas{display:flex;flex-wrap:wrap;gap:14px;}
+
+  .phone-wrap{flex:0 0 300px;display:flex;justify-content:center;min-width:0;}
+  .phone{width:min(280px,72vw);aspect-ratio:1/2;border-radius:30px;background:var(--panel);border:1px solid var(--border);box-shadow:0 30px 70px rgba(0,0,0,.5);padding:14px;display:flex;flex-direction:column;gap:10px;}
+  .phone-screen{flex:1;border-radius:18px;background:linear-gradient(160deg,#23301f,#1a2a33 55%,#162019);position:relative;overflow:hidden;}
+  .phone-chip-top{position:absolute;top:12px;left:12px;right:12px;display:flex;justify-content:space-between;}
+  .phone-icon{width:34px;height:34px;border-radius:9px;}
+  .phone-icon.dark{background:rgba(20,18,16,.82);border:1px solid rgba(244,241,234,.15);}
+  .phone-icon.accent{background:var(--accent);}
+  .phone-chip-bottom{position:absolute;bottom:12px;left:12px;right:12px;background:rgba(20,18,16,.88);border:1px solid rgba(244,241,234,.14);border-radius:10px;padding:10px 12px;font-family:var(--font-mono);font-size:11px;}
+
+  /* ---- Sections ------------------------------------------------------------*/
+  section{padding-block:96px;}
+  .section-head{max-width:640px;margin-bottom:56px;}
+  .section-head h2{font-weight:700;font-size:clamp(28px,3vw,38px);margin-bottom:14px;letter-spacing:-0.01em;}
+  .section-head p{color:var(--ink-dim);font-size:16px;line-height:1.6;}
+
+  /* ---- Features grid ------------------------------------------------------*/
+  .features{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1px;background:var(--border);border:1px solid var(--border);border-radius:4px;overflow:hidden;}
+  .feature{background:var(--panel);padding:32px;}
+  .feature-icon{width:44px;height:44px;border-radius:10px;display:flex;align-items:center;justify-content:center;margin-bottom:20px;}
+  .feature-icon.red{background:rgba(236,48,19,.12);}
+  .feature-icon.blue{background:rgba(76,141,255,.12);}
+  .feature-icon.green{background:rgba(111,154,106,.14);}
+  .feature h3{font-weight:600;font-size:18px;margin-bottom:8px;}
+  .feature p{color:var(--ink-dim);font-size:14.5px;line-height:1.6;}
+
+  /* ---- Process (Cara Kerja) -------------------------------------------------*/
+  .process{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:32px;counter-reset:step;}
+  .step{position:relative;padding-top:52px;}
+  .step::before{counter-increment:step;content:counter(step,decimal-leading-zero);position:absolute;top:0;left:0;font-family:var(--font-mono);font-size:13px;color:var(--accent);letter-spacing:.06em;}
+  .step::after{content:"";position:absolute;top:0;left:34px;right:0;height:1px;background:var(--border);top:9px;}
+  .step h3{font-weight:600;font-size:17px;margin-bottom:8px;}
+  .step p{color:var(--ink-dim);font-size:14.5px;line-height:1.6;}
+
+  /* ---- Palette & type -------------------------------------------------------*/
+  .palette-section{background:var(--panel);border-block:1px solid var(--border);}
+  .swatches{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:16px;margin-bottom:64px;}
+  .swatch-block{height:96px;border-radius:6px;margin-bottom:12px;}
+  .swatch-name{font-family:var(--font-display);font-weight:600;font-size:14.5px;}
+  .swatch-hex{font-family:var(--font-mono);font-size:12.5px;color:var(--ink-dim);margin-top:2px;}
+  .swatch-use{font-size:12.5px;color:var(--ink-dim);margin-top:4px;}
+
+  .type-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:40px;}
+  .type-sample{color:var(--ink-dim);font-size:14px;line-height:1.5;}
+
+  /* ---- CTA / footer ----------------------------------------------------------*/
+  .cta{text-align:center;}
+  .cta-inner{max-width:620px;margin:0 auto;}
+  .cta h2{font-weight:700;font-size:clamp(26px,3vw,36px);margin-bottom:16px;letter-spacing:-0.01em;}
+  .cta p{color:var(--ink-dim);font-size:16px;line-height:1.6;margin-bottom:32px;}
+
+  footer{border-top:1px solid var(--border);padding-block:28px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;}
+  .footer-brand{display:flex;align-items:center;gap:8px;font-family:var(--font-display);font-weight:700;font-size:14.5px;}
+  .footer-domain{font-family:var(--font-mono);font-size:12.5px;color:var(--ink-dim);}
+  .footer-copy{font-size:12.5px;color:var(--ink-dim);}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap gutter">
+    <nav>
+      <div class="brand">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M3 17l5-9 4 6 3-5 6 10"/>
+          <circle cx="12" cy="8" r="1.4" fill="var(--accent)" stroke="none"/>
+        </svg>
+        GEORIVAL
+      </div>
+      <div class="navlinks">
+        <a class="navlink" href="#fitur">Fitur</a>
+        <a class="navlink" href="#alur">Cara Kerja</a>
+        <a class="navlink" href="#palet">Palet &amp; Tipografi</a>
+        <a class="btn btn-solid btn-sm" href="#kontak">Unduh Aplikasi</a>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<div class="hero">
+  <svg class="hero-contours" viewBox="0 0 1440 760" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <g fill="none" stroke="rgba(244,241,234,0.07)" stroke-width="1.2">
+      <path d="M-50 620 C 250 560, 450 700, 760 610 S 1250 520, 1500 600"/>
+      <path d="M-50 660 C 260 600, 470 740, 780 650 S 1270 560, 1500 640"/>
+      <path d="M-50 700 C 270 640, 490 780, 800 690 S 1290 600, 1500 680"/>
+      <path d="M-50 100 C 300 40, 520 160, 860 70 S 1300 10, 1500 90"/>
+    </g>
+    <g fill="none" stroke="rgba(236,48,19,0.22)" stroke-width="1.4">
+      <path d="M-50 580 C 240 520, 440 660, 750 570 S 1240 480, 1500 560"/>
+    </g>
+  </svg>
+  <div class="wrap gutter">
+    <div class="hero-grid">
+      <div class="hero-copy reveal">
+        <div class="badge">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="9" r="2.5"/><path d="M12 21s7-6.1 7-11.5A7 7 0 0 0 5 9.5C5 14.9 12 21 12 21z"/></svg>
+          5&deg;08'S 119&deg;24'E &middot; UTM ZONA 51S
+        </div>
+        <h1>Petakan, ukur, dan kelola data tambang &mdash; <em>langsung di lapangan</em>.</h1>
+        <p>GEORIVAL menyatukan Block Model, GeoPDF, dan GeoMap satelit dalam satu aplikasi genggam &mdash; tanpa sinyal internet sekalipun. Impor DXF/SHP/KML, ukur jarak dan luas, catat titik, dan rekam jejak survei, semuanya tersimpan rapi per lapisan.</p>
+        <div class="hero-ctas">
+          <a class="btn btn-solid" href="#kontak">Unduh APK Terbaru</a>
+          <a class="btn btn-ghost" href="#fitur">Lihat Fitur &rarr;</a>
+        </div>
+      </div>
+      <div class="phone-wrap reveal reveal-delay-1">
+        <div class="phone">
+          <div class="phone-screen">
+            <svg style="position:absolute;inset:0;width:100%;height:100%;" viewBox="0 0 240 460" preserveAspectRatio="none" aria-hidden="true">
+              <g fill="none" stroke="rgba(244,241,234,0.18)" stroke-width="1">
+                <path d="M-10 120 C 60 90,120 150,240 110"/>
+                <path d="M-10 170 C 70 140,130 200,250 160"/>
+                <path d="M-10 220 C 80 190,140 250,250 210"/>
+              </g>
+              <polyline points="40,380 70,300 95,320 130,230 170,250 205,140" fill="none" stroke="#ec3013" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+              <circle cx="205" cy="140" r="7" fill="#ec3013" stroke="#141210" stroke-width="2"/>
+              <circle cx="95" cy="320" r="4.5" fill="#f4f1ea" stroke="#141210" stroke-width="1.5"/>
+              <circle cx="130" cy="230" r="4.5" fill="#4c8dff" stroke="#141210" stroke-width="1.5"/>
+            </svg>
+            <div class="phone-chip-top">
+              <div class="phone-icon dark"></div>
+              <div class="phone-icon accent"></div>
+            </div>
+            <div class="phone-chip-bottom">Jarak: 184.6 m &nbsp;&middot;&nbsp; 4 titik tersimpan</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<section id="fitur" class="wrap gutter">
+  <div class="section-head">
+    <div class="eyebrow">FITUR UTAMA</div>
+    <h2>Satu aplikasi, seluruh alur kerja survei tambang.</h2>
+    <p>Dari perencanaan di kantor sampai pengukuran di pit, semua data tetap sinkron dan tersusun per lapisan.</p>
+  </div>
+  <div class="features">
+    <div class="feature">
+      <div class="feature-icon red"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l9 5-9 5-9-5 9-5z"/><path d="M3 12l9 5 9-5"/><path d="M3 17l9 5 9-5"/></svg></div>
+      <h3>Block Model</h3>
+      <p>Visualisasi blok tambang plan-view &amp; penampang, lengkap statistik grade dan recovery per pit.</p>
+    </div>
+    <div class="feature">
+      <div class="feature-icon blue"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--survey)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2h9l5 5v15H6z"/><path d="M15 2v5h5"/></svg></div>
+      <h3>GeoPDF Georeferensi</h3>
+      <p>Buka peta PDF hasil survei lengkap koordinat dunia nyata &mdash; lokasi dan ukuran tetap presisi.</p>
+    </div>
+    <div class="feature">
+      <div class="feature-icon green"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--terrain)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.5 2.5 15.5 0 18M12 3c-2.5 2.5-2.5 15.5 0 18"/></svg></div>
+      <h3>GeoMap Satelit</h3>
+      <p>Citra satelit, jalan, dan topografi sebagai latar &mdash; bisa dijelajah bebas ke lokasi mana pun di dunia.</p>
+    </div>
+    <div class="feature">
+      <div class="feature-icon red"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="13" height="13" rx="2"/><path d="M8 16v3a2 2 0 0 0 2 2h9a2 2 0 0 0 2-2v-9a2 2 0 0 0-2-2h-3"/></svg></div>
+      <h3>Impor Multi-format</h3>
+      <p>DXF, Shapefile, KML/KMZ, bahkan citra TIFF &mdash; langsung tampil sebagai lapisan yang bisa diatur.</p>
+    </div>
+    <div class="feature">
+      <div class="feature-icon blue"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--survey)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="8" width="20" height="8" rx="1"/><line x1="6" y1="8" x2="6" y2="16"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="18" y1="8" x2="18" y2="16"/></svg></div>
+      <h3>Ukur &amp; Garis</h3>
+      <p>Ukur jarak dan luas langsung di peta, simpan sebagai Polyline/Polygon per lapisan, siap diekspor.</p>
+    </div>
+    <div class="feature">
+      <div class="feature-icon green"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--terrain)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg></div>
+      <h3>Jejak GPS</h3>
+      <p>Rekam rute survei secara langsung, lengkap jarak, kecepatan, dan elevasi &mdash; siap diekspor sebagai KML.</p>
+    </div>
+  </div>
+</section>
+
+<section id="alur" class="wrap gutter">
+  <div class="section-head">
+    <div class="eyebrow">CARA KERJA</div>
+    <h2>Dari file mentah sampai data lapangan, tiga langkah.</h2>
+    <p>Tidak perlu software tambahan di kantor maupun di pit &mdash; semuanya berjalan di satu aplikasi yang sama.</p>
+  </div>
+  <div class="process">
+    <div class="step">
+      <h3>Impor data Anda</h3>
+      <p>Masukkan Block Model, GeoPDF, atau file DXF/SHP/KML/TIFF. GEORIVAL mengenali koordinat dunia nyatanya secara otomatis.</p>
+    </div>
+    <div class="step">
+      <h3>Ukur &amp; catat di lapangan</h3>
+      <p>Buka langsung di lokasi, tanpa sinyal internet. Ukur jarak/luas, tandai titik, dan rekam jejak GPS secara langsung.</p>
+    </div>
+    <div class="step">
+      <h3>Kelola &amp; ekspor</h3>
+      <p>Setiap pengukuran tersimpan rapi per lapisan, siap diekspor kembali sebagai DXF, KML, atau GeoJSON.</p>
+    </div>
+  </div>
+</section>
+
+<section id="palet" class="palette-section">
+  <div class="wrap gutter">
+    <div class="section-head">
+      <div class="eyebrow">SISTEM VISUAL</div>
+      <h2>Palet Warna</h2>
+      <p>Diturunkan langsung dari warna aksen aplikasi GEORIVAL, supaya situs dan aplikasi terasa satu identitas.</p>
+    </div>
+
+    <div class="swatches">
+      <div>
+        <div class="swatch-block" style="background:#141210;border:1px solid var(--border);"></div>
+        <div class="swatch-name">Graphite</div>
+        <div class="swatch-hex">#141210</div>
+        <div class="swatch-use">Latar utama</div>
+      </div>
+      <div>
+        <div class="swatch-block" style="background:#ec3013;"></div>
+        <div class="swatch-name">Signal Red</div>
+        <div class="swatch-hex">#EC3013</div>
+        <div class="swatch-use">Aksen utama, CTA</div>
+      </div>
+      <div>
+        <div class="swatch-block" style="background:#ae1800;"></div>
+        <div class="swatch-name">Signal Red &middot; Dark</div>
+        <div class="swatch-hex">#AE1800</div>
+        <div class="swatch-use">Hover / tekan</div>
+      </div>
+      <div>
+        <div class="swatch-block" style="background:#6f9a6a;"></div>
+        <div class="swatch-name">Terrain Green</div>
+        <div class="swatch-hex">#6F9A6A</div>
+        <div class="swatch-use">Aksen sekunder, lokasi/GPS</div>
+      </div>
+      <div>
+        <div class="swatch-block" style="background:#4c8dff;"></div>
+        <div class="swatch-name">Survey Blue</div>
+        <div class="swatch-hex">#4C8DFF</div>
+        <div class="swatch-use">Data &amp; pengukuran</div>
+      </div>
+      <div>
+        <div class="swatch-block" style="background:#f4f1ea;"></div>
+        <div class="swatch-name">Parchment</div>
+        <div class="swatch-hex">#F4F1EA</div>
+        <div class="swatch-use">Teks &amp; latar terang</div>
+      </div>
+    </div>
+
+    <div class="type-grid">
+      <div>
+        <div class="eyebrow dim">TIPOGRAFI &mdash; JUDUL</div>
+        <div style="font-family:var(--font-display);font-weight:700;font-size:34px;margin-bottom:6px;">Space Grotesk</div>
+        <p class="type-sample">Dipakai untuk judul, wordmark, dan label teknis &mdash; tegas dan presisi seperti alat ukur survei.</p>
+      </div>
+      <div>
+        <div class="eyebrow dim">TIPOGRAFI &mdash; ISI</div>
+        <div style="font-family:var(--font-body);font-weight:600;font-size:28px;margin-bottom:6px;">Inter</div>
+        <p class="type-sample">Dipakai untuk paragraf dan teks antarmuka &mdash; mudah dibaca di layar kecil maupun besar.</p>
+      </div>
+      <div>
+        <div class="eyebrow dim">TIPOGRAFI &mdash; DATA</div>
+        <div style="font-family:var(--font-mono);font-weight:500;font-size:22px;margin-bottom:6px;">IBM Plex Mono</div>
+        <p class="type-sample">Dipakai untuk koordinat, satuan ukur, dan label berisi angka &mdash; selaras nuansa alat survei digital.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="kontak" class="wrap gutter cta">
+  <div class="cta-inner">
+    <h2>Siap memetakan lapangan Anda?</h2>
+    <p>Unduh GEORIVAL dan mulai kelola data tambang Anda dari satu genggaman.</p>
+    <a class="btn btn-solid" href="#kontak">Unduh Aplikasi GEORIVAL</a>
+  </div>
+</section>
+
+<footer class="wrap gutter">
+  <div class="footer-brand">GEORIVAL</div>
+  <div class="footer-domain">georival.my.id</div>
+  <div class="footer-copy">&copy; 2026 GEORIVAL. Seluruh hak cipta dilindungi.</div>
+</footer>
+</body>
+</html>
