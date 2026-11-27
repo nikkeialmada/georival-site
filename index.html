@@ -139,16 +139,16 @@
   /* ---- Hero phone: a REAL, working GeoMap demo (Leaflet + satellite tiles) -- Ukur and
      Garis actually work; every other toolbar/floating button opens the download prompt
      below instead of pretending to do something it can't. --------------------------*/
-  .phone-wrap .phone-mock-demo{width:min(400px,86vw);}
-  /* On a real phone, a tall 560:1213 "phone screenshot" ratio makes this interactive demo
-     absurdly tall (phone-shaped frame nested inside an already-narrow screen) -- shorter here
-     so it doesn't dominate the whole first scroll of the page. */
+  /* A tall 560:1213 "phone screenshot" ratio (the base .phone-mock) makes this interactive demo
+     oddly narrow-and-tall for a map you're meant to pan/zoom in -- a shorter, boxier shape works
+     better everywhere, not just on phones, so this isn't scoped to a mobile media query. */
+  .phone-wrap .phone-mock-demo{aspect-ratio:3/4;width:min(400px,86vw);}
   @media (max-width:680px){
     /* .phone-wrap's flex-basis of 420px doesn't shrink (flex-shrink:0) once wrapped to its own
        row on a phone narrower than that -- it overflowed the row instead of centering, which is
        why the whole demo looked shoved off to one edge instead of sitting in the middle. */
     .phone-wrap{flex:1 1 100%;width:100%;}
-    .phone-wrap .phone-mock-demo{aspect-ratio:3/4;width:min(380px,88vw);}
+    .phone-wrap .phone-mock-demo{width:min(380px,88vw);}
     .hero-grid{gap:36px;}
   }
   /* isolation: Leaflet's own internal panes/controls use z-index values up to 1000 -- without
