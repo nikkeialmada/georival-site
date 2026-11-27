@@ -10,6 +10,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
 <style>
   /* ---- Tokens -----------------------------------------------------------
      Color: Graphite ground, Signal Red accent (the app's own icon/CTA
@@ -134,23 +136,33 @@
   .phone-notch{position:absolute;top:9px;left:50%;transform:translateX(-50%);width:9px;height:9px;border-radius:50%;background:#000;box-shadow:0 0 0 1.5px rgba(244,241,234,.1);z-index:2;}
   .screen-caption{font-family:var(--font-mono);font-size:12px;color:var(--ink-dim);text-align:center;max-width:190px;line-height:1.4;}
 
-  /* ---- Hero phone: a real on-device screenshot (Block Model) with a light animated
-     overlay on top -- drifting topo contours and a pulsing GPS point -- so the hero
-     stays honest about what the app looks like while still feeling alive. ----------*/
-  .hero-anim-overlay{position:absolute;inset:0;width:100%;height:100%;}
-  .phone-chip-top{position:absolute;top:12px;left:12px;right:12px;display:flex;justify-content:space-between;}
-  .hero-chip{width:30px;height:30px;border-radius:9px;}
-  .hero-chip.dark{background:rgba(20,18,16,.82);border:1px solid rgba(244,241,234,.15);}
-  .hero-chip.accent{background:#ec3013;}
-  .hero-data-chip{position:absolute;bottom:12px;left:12px;right:12px;background:rgba(20,18,16,.88);border:1px solid rgba(244,241,234,.14);border-radius:10px;padding:10px 12px;font-family:var(--font-mono);font-size:10.5px;color:#f4f1ea;}
-  @media (prefers-reduced-motion:no-preference){
-    .contour-drift{animation:contourDrift 18s ease-in-out infinite;}
-    @keyframes contourDrift{0%,100%{transform:translateX(0);}50%{transform:translateX(-14px);}}
-    .gps-ring{transform-origin:150px 230px;animation:gpsPulse 2.4s ease-out infinite;}
-    @keyframes gpsPulse{0%{r:7;opacity:.9;}100%{r:24;opacity:0;}}
-    .hero-chip.accent{animation:chipPulse 2.4s ease-in-out infinite;}
-    @keyframes chipPulse{0%,100%{opacity:1;}50%{opacity:.55;}}
-  }
+  /* ---- Hero phone: a REAL, working GeoMap demo (Leaflet + satellite tiles) -- Ukur and
+     Garis actually work; every other toolbar/floating button opens the download prompt
+     below instead of pretending to do something it can't. --------------------------*/
+  .phone-wrap .phone-mock-demo{width:min(300px,78vw);}
+  .demo-map{position:absolute;inset:0;width:100%;height:100%;background:#1a2a33;}
+  .demo-map .leaflet-control-attribution{font-size:8px;background:rgba(20,18,16,.6)!important;color:rgba(244,241,234,.5)!important;}
+  .demo-map .leaflet-control-attribution a{color:rgba(244,241,234,.7)!important;}
+  .demo-toolbar{position:absolute;left:8px;right:8px;bottom:8px;display:flex;gap:2px;overflow-x:auto;background:rgba(20,18,16,.92);border-radius:14px;padding:7px 5px;z-index:5;}
+  .demo-tool-btn{flex:1 0 auto;display:flex;flex-direction:column;align-items:center;gap:3px;background:none;border:none;color:rgba(244,241,234,.72);font-family:var(--font-body);font-size:8px;padding:4px 6px;border-radius:8px;cursor:pointer;}
+  .demo-tool-btn svg{width:15px;height:15px;}
+  .demo-tool-btn.active{color:#ec3013;background:rgba(236,48,19,.16);}
+  .demo-float-btn{position:absolute;right:10px;width:28px;height:28px;border-radius:50%;background:rgba(20,18,16,.85);border:1px solid rgba(244,241,234,.18);display:flex;align-items:center;justify-content:center;cursor:pointer;z-index:5;padding:0;}
+  .demo-float-layer{top:12px;background:#ec3013;border-color:#ec3013;}
+  .demo-float-locate{top:48px;}
+  .demo-chip{position:absolute;top:12px;left:12px;right:46px;background:rgba(20,18,16,.92);border:1px solid rgba(244,241,234,.14);border-radius:10px;padding:7px 9px;display:none;align-items:center;gap:7px;font-family:var(--font-mono);font-size:9.5px;color:#f4f1ea;z-index:6;}
+  .demo-chip.visible{display:flex;}
+  .demo-chip-btn{background:#ec3013;color:#141210;border:none;border-radius:6px;padding:4px 7px;font-size:9px;font-weight:700;cursor:pointer;white-space:nowrap;}
+  .demo-chip-x{background:none;border:none;color:rgba(244,241,234,.6);font-size:16px;line-height:1;cursor:pointer;margin-left:auto;padding:0 2px;}
+  .demo-hint{margin-top:16px;text-align:center;font-size:12.5px;color:var(--ink-faint);max-width:230px;}
+  .demo-hint b{color:var(--ink-dim);}
+
+  .demo-modal-backdrop{position:fixed;inset:0;background:rgba(10,9,8,.72);display:none;align-items:center;justify-content:center;z-index:100;padding:20px;}
+  .demo-modal-backdrop.open{display:flex;}
+  .demo-modal{background:var(--panel);border:1px solid var(--border-strong);border-radius:12px;padding:28px;max-width:320px;text-align:center;}
+  .demo-modal h4{font-family:var(--font-display);font-size:18px;margin-bottom:10px;}
+  .demo-modal p{color:var(--ink-dim);font-size:13.5px;line-height:1.5;margin-bottom:18px;}
+  .demo-modal-close{display:block;margin:14px auto 0;background:none;border:none;color:var(--ink-dim);font-size:13px;cursor:pointer;text-decoration:underline;}
 
   /* ---- CTA / footer ----------------------------------------------------------*/
   .cta{text-align:center;}
@@ -216,26 +228,69 @@
         </div>
       </div>
       <div class="phone-wrap reveal reveal-delay-1">
-        <div class="phone-mock">
+        <div class="phone-mock phone-mock-demo">
           <div class="phone-screen">
-            <img src="screenshots/geoblock.jpg" alt="Tampilan Block Model GEORIVAL di HP sungguhan" width="560" height="1213">
-            <svg class="hero-anim-overlay" viewBox="0 0 240 460" preserveAspectRatio="none" aria-hidden="true">
-              <g class="contour-drift" fill="none" stroke="rgba(244,241,234,0.4)" stroke-width="1">
-                <path d="M-20 90 C 50 60,110 120,230 80 S 410 40,480 80"/>
-                <path d="M-20 400 C 60 370,120 430,240 390 S 420 350,490 390"/>
-              </g>
-              <circle class="gps-ring" cx="150" cy="230" r="7" fill="none" stroke="#ec3013" stroke-width="2"/>
-              <circle cx="150" cy="230" r="6" fill="#ec3013" stroke="#141210" stroke-width="2"/>
-            </svg>
-            <div class="phone-chip-top">
-              <div class="hero-chip dark"></div>
-              <div class="hero-chip accent"></div>
+            <div id="demoMap" class="demo-map"></div>
+
+            <div class="demo-chip" id="demoChip">
+              <span id="demoChipText">Jarak: 0 m</span>
+              <button type="button" id="demoChipDone" class="demo-chip-btn">Selesai</button>
+              <button type="button" id="demoChipClear" class="demo-chip-x" aria-label="Batalkan">&times;</button>
             </div>
-            <div class="hero-data-chip">Block Model aktif &nbsp;&middot;&nbsp; 18 lubang bor</div>
+
+            <button type="button" class="demo-float-btn demo-float-layer" data-tool="layer" aria-label="Ganti jenis peta" title="Ganti jenis peta">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
+            </button>
+            <button type="button" class="demo-float-btn demo-float-locate" data-tool="locate" aria-label="Lokasi saya" title="Lokasi saya">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#f4f1ea" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><line x1="12" y1="2" x2="12" y2="5"/><line x1="12" y1="19" x2="12" y2="22"/><line x1="2" y1="12" x2="5" y2="12"/><line x1="19" y1="12" x2="22" y2="12"/></svg>
+            </button>
+
+            <div class="demo-toolbar">
+              <button type="button" class="demo-tool-btn" data-tool="tracking" title="Tracking">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="4" cy="19" r="1.6" fill="currentColor" stroke="none"/><circle cx="20" cy="5" r="1.6" fill="currentColor" stroke="none"/><path d="M4 17c0-5 5-3 6-8s5-3 6-4" stroke-dasharray="2.2 2.6"/></svg>
+                <span>Tracking</span>
+              </button>
+              <button type="button" class="demo-tool-btn" data-tool="ukur" title="Ukur">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="8" width="20" height="8" rx="1"/><line x1="6" y1="8" x2="6" y2="11"/><line x1="10" y1="8" x2="10" y2="13"/><line x1="14" y1="8" x2="14" y2="11"/><line x1="18" y1="8" x2="18" y2="13"/></svg>
+                <span>Ukur</span>
+              </button>
+              <button type="button" class="demo-tool-btn" data-tool="garis" title="Garis">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="5" cy="19" r="2" fill="currentColor" stroke="none"/><circle cx="19" cy="5" r="2" fill="currentColor" stroke="none"/><line x1="6.4" y1="17.6" x2="17.6" y2="6.4"/></svg>
+                <span>Garis</span>
+              </button>
+              <button type="button" class="demo-tool-btn" data-tool="point" title="Point">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-7.5 7-12a7 7 0 0 0-14 0c0 4.5 7 12 7 12z"/><circle cx="12" cy="9" r="2.3"/></svg>
+                <span>Point</span>
+              </button>
+              <button type="button" class="demo-tool-btn" data-tool="export" title="Export">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="M7 10l5 5 5-5"/><path d="M5 19h14"/></svg>
+                <span>Export</span>
+              </button>
+              <button type="button" class="demo-tool-btn" data-tool="import" title="Import">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21V9"/><path d="M7 14l5-5 5 5"/><path d="M5 5h14"/></svg>
+                <span>Import</span>
+              </button>
+              <button type="button" class="demo-tool-btn" data-tool="layerpoint" title="Layer Point">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h18M3 12h18M3 17h12"/></svg>
+                <span>Layer</span>
+              </button>
+            </div>
+
+            <div class="phone-notch" aria-hidden="true"></div>
           </div>
         </div>
+        <p class="demo-hint">Coba langsung: ketuk <b>Ukur</b> atau <b>Garis</b>, lalu ketuk peta di atas.</p>
       </div>
     </div>
+  </div>
+</div>
+
+<div class="demo-modal-backdrop" id="demoModalBackdrop">
+  <div class="demo-modal">
+    <h4>Fitur ini ada di aplikasi GEORIVAL</h4>
+    <p>Demo di website ini hanya menampilkan <b>Ukur</b> dan <b>Garis</b>. Unduh aplikasinya untuk akses penuh ke Block Model, GeoPDF, Tracking, Import/Export, dan lainnya.</p>
+    <a class="btn btn-solid btn-sm" href="https://play.google.com/store/apps/details?id=com.georival.georival_dashboard" target="_blank" rel="noopener">Unduh Aplikasi</a>
+    <button type="button" id="demoModalClose" class="demo-modal-close">Tutup</button>
   </div>
 </div>
 
@@ -243,7 +298,7 @@
   <div class="section-head">
     <div class="eyebrow">FITUR UTAMA</div>
     <h2>Satu aplikasi, seluruh alur kerja survei dan pemetaan geospasial.</h2>
-    <p>Dari perencanaan di kantor sampai pengukuran di pit, semua data tetap sinkron dan tersusun per lapisan.</p>
+    <p>Dari perencanaan di kantor sampai pengukuran di lapangan, semua data tetap sinkron dan tersusun per lapisan.</p>
   </div>
   <div class="features">
     <div class="feature">
@@ -384,5 +439,117 @@
   <div class="footer-domain">georival.my.id</div>
   <div class="footer-copy">&copy; 2026 GEORIVAL. Seluruh hak cipta dilindungi.</div>
 </footer>
+
+<script>
+(function(){
+  // ---- Live GeoMap demo: Ukur and Garis actually work (real satellite tiles, real
+  // distance via Leaflet's LatLng.distanceTo), everything else in the toolbar opens the
+  // download prompt instead of faking a feature the demo doesn't have. -------------------
+  var demoMapEl = document.getElementById('demoMap');
+  if (!demoMapEl || typeof L === 'undefined') return;
+
+  var demoMap = L.map('demoMap', {
+    zoomControl: false,
+    attributionControl: true,
+    minZoom: 4,
+    maxZoom: 19
+  }).setView([-5.133, 119.40], 14);
+
+  L.control.attribution({prefix:false}).addTo(demoMap);
+  L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', {
+    attribution: 'Esri, Maxar, Earthstar Geographics',
+    maxZoom: 19
+  }).addTo(demoMap);
+
+  // Fonts/layout can still shift the frame's real size right after load -- re-measure once
+  // everything settles so Leaflet doesn't keep an initial size computed too early.
+  window.addEventListener('load', function(){ demoMap.invalidateSize(); });
+  window.addEventListener('resize', function(){ demoMap.invalidateSize(); });
+
+  var demoChip = document.getElementById('demoChip');
+  var demoChipText = document.getElementById('demoChipText');
+  var demoChipDone = document.getElementById('demoChipDone');
+  var demoChipClear = document.getElementById('demoChipClear');
+  var demoModalBackdrop = document.getElementById('demoModalBackdrop');
+  var demoModalClose = document.getElementById('demoModalClose');
+  var toolBtns = document.querySelectorAll('.demo-tool-btn');
+
+  var activeTool = null; // 'ukur' | 'garis' | null
+  var points = [];
+  var markers = [];
+  var polyline = null;
+
+  var TOOL_COLOR = { ukur: '#ec3013', garis: '#4c8dff' };
+
+  function formatDistance(m){
+    return m >= 1000 ? (m/1000).toFixed(2) + ' km' : Math.round(m) + ' m';
+  }
+  function totalDistance(pts){
+    var d = 0;
+    for (var i=1; i<pts.length; i++) d += pts[i-1].distanceTo(pts[i]);
+    return d;
+  }
+  function updateChipText(){
+    if (activeTool === 'ukur'){
+      demoChipText.textContent = 'Jarak: ' + formatDistance(totalDistance(points));
+    } else if (activeTool === 'garis'){
+      demoChipText.textContent = 'Garis: ' + points.length + ' titik';
+    }
+  }
+  function clearDemo(){
+    points = [];
+    markers.forEach(function(m){ demoMap.removeLayer(m); });
+    markers = [];
+    if (polyline){ demoMap.removeLayer(polyline); polyline = null; }
+    activeTool = null;
+    toolBtns.forEach(function(b){ b.classList.remove('active'); });
+    demoChip.classList.remove('visible');
+  }
+  function setActiveTool(tool){
+    var wasActive = activeTool === tool;
+    clearDemo();
+    if (wasActive) return; // tapping the same tool again cancels it
+    activeTool = tool;
+    toolBtns.forEach(function(b){ b.classList.toggle('active', b.dataset.tool === tool); });
+    demoChip.classList.add('visible');
+    updateChipText();
+  }
+  function openDemoModal(){ demoModalBackdrop.classList.add('open'); }
+  function closeDemoModal(){ demoModalBackdrop.classList.remove('open'); }
+
+  demoMap.on('click', function(e){
+    if (!activeTool) return;
+    points.push(e.latlng);
+    var marker = L.circleMarker(e.latlng, {
+      radius: 5, color: '#141210', weight: 2, fillColor: TOOL_COLOR[activeTool], fillOpacity: 1
+    }).addTo(demoMap);
+    markers.push(marker);
+    if (polyline) demoMap.removeLayer(polyline);
+    if (points.length > 1){
+      polyline = L.polyline(points, {color: TOOL_COLOR[activeTool], weight: 3}).addTo(demoMap);
+    }
+    updateChipText();
+  });
+
+  document.querySelectorAll('[data-tool]').forEach(function(btn){
+    var tool = btn.dataset.tool;
+    if (tool === 'ukur' || tool === 'garis'){
+      btn.addEventListener('click', function(){ setActiveTool(tool); });
+    } else {
+      btn.addEventListener('click', openDemoModal);
+    }
+  });
+  demoChipDone.addEventListener('click', function(){
+    activeTool = null;
+    toolBtns.forEach(function(b){ b.classList.remove('active'); });
+    demoChip.classList.remove('visible');
+  });
+  demoChipClear.addEventListener('click', clearDemo);
+  demoModalClose.addEventListener('click', closeDemoModal);
+  demoModalBackdrop.addEventListener('click', function(e){
+    if (e.target === demoModalBackdrop) closeDemoModal();
+  });
+})();
+</script>
 </body>
 </html>
