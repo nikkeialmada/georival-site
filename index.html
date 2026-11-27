@@ -140,9 +140,14 @@
      Garis actually work; every other toolbar/floating button opens the download prompt
      below instead of pretending to do something it can't. --------------------------*/
   .phone-wrap .phone-mock-demo{width:min(300px,78vw);}
-  .demo-map{position:absolute;inset:0;width:100%;height:100%;background:#1a2a33;}
+  /* isolation: Leaflet's own internal panes/controls use z-index values up to 1000 -- without
+     this, those numbers compare directly against the toolbar/buttons/notch below (sharing the
+     same stacking context, since nothing between them sets z-index), so the map paints over
+     every bit of our own UI. Isolating here contains Leaflet's stack entirely inside the map. */
+  .demo-map{position:absolute;inset:0;width:100%;height:100%;background:#1a2a33;isolation:isolate;z-index:0;}
   .demo-map .leaflet-control-attribution{font-size:8px;background:rgba(20,18,16,.6)!important;color:rgba(244,241,234,.5)!important;}
   .demo-map .leaflet-control-attribution a{color:rgba(244,241,234,.7)!important;}
+  .demo-map .leaflet-control-scale-line{background:rgba(20,18,16,.55)!important;border-color:rgba(244,241,234,.5)!important;color:rgba(244,241,234,.75)!important;font-size:9px!important;}
   .demo-toolbar{position:absolute;left:8px;right:8px;bottom:8px;display:flex;gap:2px;overflow-x:auto;background:rgba(20,18,16,.92);border-radius:14px;padding:7px 5px;z-index:5;}
   .demo-tool-btn{flex:1 0 auto;display:flex;flex-direction:column;align-items:center;gap:3px;background:none;border:none;color:rgba(244,241,234,.72);font-family:var(--font-body);font-size:8px;padding:4px 6px;border-radius:8px;cursor:pointer;}
   .demo-tool-btn svg{width:15px;height:15px;}
@@ -450,12 +455,13 @@
 
   var demoMap = L.map('demoMap', {
     zoomControl: false,
-    attributionControl: true,
+    attributionControl: false,
     minZoom: 4,
     maxZoom: 19
   }).setView([-5.133, 119.40], 14);
 
   L.control.attribution({prefix:false}).addTo(demoMap);
+  L.control.scale({metric:true, imperial:false, position:'bottomleft'}).addTo(demoMap);
   L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', {
     attribution: 'Esri, Maxar, Earthstar Geographics',
     maxZoom: 19
