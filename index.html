@@ -95,7 +95,7 @@
   .hero-copy p{font-size:17px;line-height:1.65;color:var(--ink-dim);max-width:46ch;margin-bottom:34px;}
   .hero-ctas{display:flex;flex-wrap:wrap;gap:14px;}
 
-  .phone-wrap{flex:0 0 300px;display:flex;justify-content:center;min-width:0;}
+  .phone-wrap{flex:0 0 420px;display:flex;flex-direction:column;align-items:center;min-width:0;}
   .phone-wrap .phone-mock{width:min(220px,58vw);box-shadow:0 30px 70px rgba(0,0,0,.5),inset 0 0 0 1px rgba(244,241,234,.06);}
 
   /* ---- Sections ------------------------------------------------------------*/
@@ -139,7 +139,7 @@
   /* ---- Hero phone: a REAL, working GeoMap demo (Leaflet + satellite tiles) -- Ukur and
      Garis actually work; every other toolbar/floating button opens the download prompt
      below instead of pretending to do something it can't. --------------------------*/
-  .phone-wrap .phone-mock-demo{width:min(300px,78vw);}
+  .phone-wrap .phone-mock-demo{width:min(400px,86vw);}
   /* isolation: Leaflet's own internal panes/controls use z-index values up to 1000 -- without
      this, those numbers compare directly against the toolbar/buttons/notch below (sharing the
      same stacking context, since nothing between them sets z-index), so the map paints over
@@ -148,19 +148,18 @@
   .demo-map .leaflet-control-attribution{font-size:8px;background:rgba(20,18,16,.6)!important;color:rgba(244,241,234,.5)!important;}
   .demo-map .leaflet-control-attribution a{color:rgba(244,241,234,.7)!important;}
   .demo-map .leaflet-control-scale-line{background:rgba(20,18,16,.55)!important;border-color:rgba(244,241,234,.5)!important;color:rgba(244,241,234,.75)!important;font-size:9px!important;}
-  .demo-toolbar{position:absolute;left:8px;right:8px;bottom:8px;display:flex;gap:2px;overflow-x:auto;background:rgba(20,18,16,.92);border-radius:14px;padding:7px 5px;z-index:5;}
-  .demo-tool-btn{flex:1 0 auto;display:flex;flex-direction:column;align-items:center;gap:3px;background:none;border:none;color:rgba(244,241,234,.72);font-family:var(--font-body);font-size:8px;padding:4px 6px;border-radius:8px;cursor:pointer;}
-  .demo-tool-btn svg{width:15px;height:15px;}
+  .demo-toolbar{position:absolute;left:10px;right:10px;bottom:10px;display:flex;gap:3px;overflow-x:auto;background:rgba(20,18,16,.92);border-radius:16px;padding:9px 6px;z-index:5;}
+  .demo-tool-btn{flex:1 0 auto;display:flex;flex-direction:column;align-items:center;gap:4px;background:none;border:none;color:rgba(244,241,234,.72);font-family:var(--font-body);font-size:10px;padding:5px 8px;border-radius:9px;cursor:pointer;}
+  .demo-tool-btn svg{width:19px;height:19px;}
   .demo-tool-btn.active{color:#ec3013;background:rgba(236,48,19,.16);}
-  .demo-float-btn{position:absolute;right:10px;width:28px;height:28px;border-radius:50%;background:rgba(20,18,16,.85);border:1px solid rgba(244,241,234,.18);display:flex;align-items:center;justify-content:center;cursor:pointer;z-index:5;padding:0;}
-  .demo-float-layer{top:12px;background:#ec3013;border-color:#ec3013;}
-  .demo-float-locate{top:48px;}
-  .demo-chip{position:absolute;top:12px;left:12px;right:46px;background:rgba(20,18,16,.92);border:1px solid rgba(244,241,234,.14);border-radius:10px;padding:7px 9px;display:none;align-items:center;gap:7px;font-family:var(--font-mono);font-size:9.5px;color:#f4f1ea;z-index:6;}
+  .demo-float-btn{position:absolute;right:12px;width:36px;height:36px;border-radius:50%;background:rgba(20,18,16,.85);border:1px solid rgba(244,241,234,.18);display:flex;align-items:center;justify-content:center;cursor:pointer;z-index:5;padding:0;}
+  .demo-float-btn svg{width:19px;height:19px;}
+  .demo-float-layer{top:14px;background:#ec3013;border-color:#ec3013;}
+  .demo-float-locate{top:58px;}
+  .demo-chip{position:absolute;top:14px;left:14px;right:58px;background:rgba(20,18,16,.92);border:1px solid rgba(244,241,234,.14);border-radius:10px;padding:9px 11px;display:none;align-items:center;gap:8px;font-family:var(--font-mono);font-size:11.5px;color:#f4f1ea;z-index:6;}
   .demo-chip.visible{display:flex;}
-  .demo-chip-btn{background:#ec3013;color:#141210;border:none;border-radius:6px;padding:4px 7px;font-size:9px;font-weight:700;cursor:pointer;white-space:nowrap;}
-  .demo-chip-x{background:none;border:none;color:rgba(244,241,234,.6);font-size:16px;line-height:1;cursor:pointer;margin-left:auto;padding:0 2px;}
-  .demo-hint{margin-top:16px;text-align:center;font-size:12.5px;color:var(--ink-faint);max-width:230px;}
-  .demo-hint b{color:var(--ink-dim);}
+  .demo-chip-btn{background:#ec3013;color:#141210;border:none;border-radius:6px;padding:5px 9px;font-size:11px;font-weight:700;cursor:pointer;white-space:nowrap;}
+  .demo-chip-x{background:none;border:none;color:rgba(244,241,234,.6);font-size:19px;line-height:1;cursor:pointer;margin-left:auto;padding:0 2px;}
 
   .demo-modal-backdrop{position:fixed;inset:0;background:rgba(10,9,8,.72);display:none;align-items:center;justify-content:center;z-index:100;padding:20px;}
   .demo-modal-backdrop.open{display:flex;}
@@ -284,7 +283,6 @@
             <div class="phone-notch" aria-hidden="true"></div>
           </div>
         </div>
-        <p class="demo-hint">Coba langsung: ketuk <b>Ukur</b> atau <b>Garis</b>, lalu ketuk peta di atas.</p>
       </div>
     </div>
   </div>
