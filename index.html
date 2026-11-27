@@ -466,18 +466,21 @@
     zoomControl: false,
     attributionControl: false,
     minZoom: 4,
-    maxZoom: 14
-  }).setView([-5.1477, 119.4327], 13);
+    maxZoom: 17
+  }).setView([-5.1477, 119.4327], 15);
 
   L.control.attribution({prefix:false}).addTo(demoMap);
   L.control.scale({metric:true, imperial:false, position:'bottomleft'}).addTo(demoMap);
   // Open data, no API key/account needed: EOX's Sentinel-2 cloudless composite (built from ESA's
   // open Copernicus Sentinel-2 imagery), unlike Esri's World Imagery which needs a licensed,
   // domain-scoped key for use outside the app itself. Lower resolution (~10m/px) than Esri's, but
-  // genuinely free for any amount of website traffic.
+  // genuinely free for any amount of website traffic. maxNativeZoom caps actual tile requests at
+  // 14 (EOX has no real data past that) -- Leaflet just smoothly upscales those tiles for the
+  // deeper zoom levels users can still reach, up to the map's own maxZoom above.
   L.tileLayer('https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless-2020_3857/default/g/{z}/{y}/{x}.jpg', {
     attribution: 'Sentinel-2 cloudless by EOX IT Services GmbH',
-    maxZoom: 14
+    maxNativeZoom: 14,
+    maxZoom: 17
   }).addTo(demoMap);
 
   // Fonts/layout can still shift the frame's real size right after load -- re-measure once
