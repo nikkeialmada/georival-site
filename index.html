@@ -5,6 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>GEORIVAL</title>
 <meta name="description" content="GEORIVAL — aplikasi pemetaan tambang: Block Model, GeoPDF georeferensi, dan GeoMap satelit dalam satu genggaman, tanpa perlu sinyal internet.">
+<link rel="icon" type="image/png" href="logo.png">
+<link rel="apple-touch-icon" href="logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
@@ -71,6 +73,7 @@
   }
   nav{display:flex;align-items:center;justify-content:space-between;padding-block:18px;gap:16px;}
   .brand{display:flex;align-items:center;gap:10px;font-family:var(--font-display);font-weight:700;font-size:19px;letter-spacing:-0.01em;flex-shrink:0;}
+  .brand-logo{display:block;width:28px;height:28px;object-fit:contain;}
   .navlinks{display:flex;align-items:center;gap:32px;}
   .navlinks a{font-size:14px;font-weight:500;color:var(--ink-dim);white-space:nowrap;}
   .navlinks a:hover{color:var(--ink);}
@@ -140,6 +143,27 @@
   .phone-notch{position:absolute;top:9px;left:50%;transform:translateX(-50%);width:9px;height:9px;border-radius:50%;background:#000;box-shadow:0 0 0 1.5px rgba(244,241,234,.1);z-index:2;}
   .screen-caption{font-family:var(--font-mono);font-size:12px;color:var(--ink-dim);text-align:center;max-width:190px;line-height:1.4;}
 
+  /* ---- Hero phone: a live, looping illustration (not a real screenshot) -- a
+     measurement line redraws itself and a GPS point pulses, standing in for
+     the app actually being used in the field. ---------------------------------*/
+  .hero-anim-screen{background:linear-gradient(160deg,#23301f,#1a2a33 55%,#162019);}
+  .hero-anim-bg{position:absolute;inset:0;width:100%;height:100%;}
+  .phone-chip-top{position:absolute;top:12px;left:12px;right:12px;display:flex;justify-content:space-between;}
+  .hero-chip{width:30px;height:30px;border-radius:9px;}
+  .hero-chip.dark{background:rgba(20,18,16,.82);border:1px solid rgba(244,241,234,.15);}
+  .hero-chip.accent{background:#ec3013;}
+  .hero-data-chip{position:absolute;bottom:12px;left:12px;right:12px;background:rgba(20,18,16,.88);border:1px solid rgba(244,241,234,.14);border-radius:10px;padding:10px 12px;font-family:var(--font-mono);font-size:10.5px;color:#f4f1ea;}
+  @media (prefers-reduced-motion:no-preference){
+    .contour-drift{animation:contourDrift 18s ease-in-out infinite;}
+    @keyframes contourDrift{0%,100%{transform:translateX(0);}50%{transform:translateX(-14px);}}
+    .measure-line{stroke-dasharray:420;stroke-dashoffset:420;animation:drawLine 4s cubic-bezier(.4,0,.2,1) infinite;}
+    @keyframes drawLine{0%{stroke-dashoffset:420;opacity:0;}8%{opacity:1;}55%{stroke-dashoffset:0;opacity:1;}80%{stroke-dashoffset:0;opacity:1;}100%{stroke-dashoffset:420;opacity:0;}}
+    .gps-ring{transform-origin:205px 140px;animation:gpsPulse 2.4s ease-out infinite;}
+    @keyframes gpsPulse{0%{r:7;opacity:.9;}100%{r:22;opacity:0;}}
+    .hero-chip.accent{animation:chipPulse 2.4s ease-in-out infinite;}
+    @keyframes chipPulse{0%,100%{opacity:1;}50%{opacity:.55;}}
+  }
+
   /* ---- CTA / footer ----------------------------------------------------------*/
   .cta{text-align:center;}
   .cta-inner{max-width:620px;margin:0 auto;}
@@ -148,6 +172,7 @@
 
   footer{border-top:1px solid var(--border);padding-block:28px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;}
   .footer-brand{display:flex;align-items:center;gap:8px;font-family:var(--font-display);font-weight:700;font-size:14.5px;}
+  .footer-brand .brand-logo{width:20px;height:20px;}
   .footer-domain{font-family:var(--font-mono);font-size:12.5px;color:var(--ink-dim);}
   .footer-copy{font-size:12.5px;color:var(--ink-dim);}
 </style>
@@ -157,10 +182,7 @@
   <div class="wrap gutter">
     <nav>
       <div class="brand">
-        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <path d="M3 17l5-9 4 6 3-5 6 10"/>
-          <circle cx="12" cy="8" r="1.4" fill="var(--accent)" stroke="none"/>
-        </svg>
+        <img src="logo.png" alt="" width="28" height="28" class="brand-logo">
         GEORIVAL
       </div>
       <div class="navlinks">
@@ -202,9 +224,24 @@
       </div>
       <div class="phone-wrap reveal reveal-delay-1">
         <div class="phone-mock">
-          <div class="phone-screen">
-            <img src="screenshots/geoblock.jpg" alt="Tampilan Block Model GEORIVAL di HP sungguhan" width="560" height="1213">
-            <div class="phone-notch" aria-hidden="true"></div>
+          <div class="phone-screen hero-anim-screen">
+            <svg class="hero-anim-bg" viewBox="0 0 240 460" preserveAspectRatio="none" aria-hidden="true">
+              <g class="contour-drift" fill="none" stroke="rgba(244,241,234,0.18)" stroke-width="1">
+                <path d="M-20 120 C 50 90,110 150,230 110 S 410 70,480 110"/>
+                <path d="M-20 170 C 60 140,120 200,240 160 S 420 120,490 160"/>
+                <path d="M-20 220 C 70 190,130 250,240 210 S 430 170,500 210"/>
+              </g>
+              <polyline class="measure-line" points="40,380 70,300 95,320 130,230 170,250 205,140" fill="none" stroke="#ec3013" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+              <circle cx="95" cy="320" r="4.5" fill="#f4f1ea" stroke="#141210" stroke-width="1.5"/>
+              <circle cx="130" cy="230" r="4.5" fill="#4c8dff" stroke="#141210" stroke-width="1.5"/>
+              <circle class="gps-ring" cx="205" cy="140" r="7" fill="none" stroke="#ec3013" stroke-width="2"/>
+              <circle cx="205" cy="140" r="7" fill="#ec3013" stroke="#141210" stroke-width="2"/>
+            </svg>
+            <div class="phone-chip-top">
+              <div class="hero-chip dark"></div>
+              <div class="hero-chip accent"></div>
+            </div>
+            <div class="hero-data-chip">Jarak: 184.6 m &nbsp;&middot;&nbsp; 4 titik tersimpan</div>
           </div>
         </div>
       </div>
@@ -406,7 +443,7 @@
 </section>
 
 <footer class="wrap gutter">
-  <div class="footer-brand">GEORIVAL</div>
+  <div class="footer-brand"><img src="logo.png" alt="" width="20" height="20" class="brand-logo">GEORIVAL</div>
   <div class="footer-domain">georival.my.id</div>
   <div class="footer-copy">&copy; 2026 GEORIVAL. Seluruh hak cipta dilindungi.</div>
 </footer>
