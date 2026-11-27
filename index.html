@@ -140,6 +140,13 @@
      Garis actually work; every other toolbar/floating button opens the download prompt
      below instead of pretending to do something it can't. --------------------------*/
   .phone-wrap .phone-mock-demo{width:min(400px,86vw);}
+  /* On a real phone, a tall 560:1213 "phone screenshot" ratio makes this interactive demo
+     absurdly tall (phone-shaped frame nested inside an already-narrow screen) -- shorter here
+     so it doesn't dominate the whole first scroll of the page. */
+  @media (max-width:680px){
+    .phone-wrap .phone-mock-demo{aspect-ratio:3/4;width:min(380px,88vw);}
+    .hero-grid{gap:36px;}
+  }
   /* isolation: Leaflet's own internal panes/controls use z-index values up to 1000 -- without
      this, those numbers compare directly against the toolbar/buttons/notch below (sharing the
      same stacking context, since nothing between them sets z-index), so the map paints over
