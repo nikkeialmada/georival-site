@@ -73,7 +73,10 @@
   }
   nav{display:flex;align-items:center;justify-content:space-between;padding-block:18px;gap:16px;}
   .brand{display:flex;align-items:center;gap:10px;font-family:var(--font-display);font-weight:700;font-size:19px;letter-spacing:-0.01em;flex-shrink:0;}
-  .brand-logo{display:block;width:28px;height:28px;object-fit:contain;}
+  /* The mark's own linework is dark graphite -- on this page's dark background it needs a light
+     chip behind it (same idea as the app's own adaptive-icon background) or it reads as nearly
+     invisible, showing only the red/grey accents. */
+  .brand-logo{display:block;width:28px;height:28px;object-fit:contain;background:var(--ink);border-radius:7px;padding:3px;box-sizing:border-box;}
   .navlinks{display:flex;align-items:center;gap:32px;}
   .navlinks a{font-size:14px;font-weight:500;color:var(--ink-dim);white-space:nowrap;}
   .navlinks a:hover{color:var(--ink);}
@@ -170,7 +173,7 @@
 
   footer{border-top:1px solid var(--border);padding-block:28px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;}
   .footer-brand{display:flex;align-items:center;gap:8px;font-family:var(--font-display);font-weight:700;font-size:14.5px;}
-  .footer-brand .brand-logo{width:20px;height:20px;}
+  .footer-brand .brand-logo{width:20px;height:20px;border-radius:5px;padding:2px;}
   .footer-domain{font-family:var(--font-mono);font-size:12.5px;color:var(--ink-dim);}
   .footer-copy{font-size:12.5px;color:var(--ink-dim);}
 </style>
