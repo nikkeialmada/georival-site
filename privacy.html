@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kebijakan Privasi — GEORIVAL</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@500&display=swap">
+<style>
+  :root{
+    --bg:#141210; --panel:#1c1915;
+    --ink:#f4f1ea; --ink-dim:rgba(244,241,234,.68); --ink-faint:rgba(244,241,234,.42);
+    --accent:#ec3013; --border:rgba(244,241,234,.12);
+    --font-display:'Space Grotesk',system-ui,sans-serif;
+    --font-body:'Inter',system-ui,sans-serif;
+    --font-mono:'IBM Plex Mono',ui-monospace,monospace;
+  }
+  *{box-sizing:border-box;}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font-body);line-height:1.65;-webkit-font-smoothing:antialiased;}
+  .wrap{max-width:720px;margin:0 auto;padding:64px 24px 120px;}
+  a{color:var(--accent);}
+  .eyebrow{font-family:var(--font-mono);font-size:12px;letter-spacing:.08em;color:var(--accent);text-transform:uppercase;margin-bottom:14px;}
+  h1{font-family:var(--font-display);font-size:clamp(28px,5vw,38px);margin:0 0 6px;text-wrap:balance;}
+  .updated{color:var(--ink-faint);font-size:14px;margin-bottom:48px;}
+  h2{font-family:var(--font-display);font-size:19px;margin:40px 0 12px;padding-top:28px;border-top:1px solid var(--border);}
+  h2:first-of-type{border-top:none;padding-top:0;}
+  p{color:var(--ink-dim);margin:0 0 14px;font-size:15.5px;}
+  ul{color:var(--ink-dim);font-size:15.5px;padding-left:20px;margin:0 0 14px;}
+  li{margin-bottom:6px;}
+  .lang-divider{margin:72px 0 8px;padding-top:40px;border-top:1px solid var(--border);display:flex;align-items:center;gap:14px;color:var(--ink-faint);font-family:var(--font-mono);font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;}
+  .lang-divider::after{content:"";flex:1;height:1px;background:var(--border);}
+  .back{display:inline-block;margin-bottom:28px;color:var(--ink-dim);text-decoration:none;font-family:var(--font-mono);font-size:13px;}
+  .back:hover{color:var(--accent);}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a class="back" href="/">&larr; georival.my.id</a>
+  <div class="eyebrow">Privacy Policy</div>
+  <h1>Kebijakan Privasi Aplikasi GEORIVAL</h1>
+  <div class="updated">Terakhir diperbarui: 28 Agustus 2026</div>
+
+  <p>Aplikasi GEORIVAL ("Aplikasi") dikembangkan untuk membantu kegiatan pemantauan dan pelaporan tambang serta survei lapangan lainnya. Kami sangat menghargai privasi Anda. Kebijakan ini menjelaskan data apa yang diakses oleh Aplikasi dan bagaimana data tersebut diperlakukan.</p>
+
+  <h2>Prinsip Utama</h2>
+  <p>Aplikasi ini tidak memiliki server backend milik pengembang. Semua data yang Anda unggah atau buat — termasuk data pit, peta GeoPDF, catatan, dan hasil pengukuran — disimpan sepenuhnya di penyimpanan lokal perangkat Anda (on-device storage) dan tidak pernah dikirim, diunggah, atau disinkronkan ke server pengembang manapun.</p>
+  <p>Pengecualian: untuk menampilkan basemap (citra satelit dan peta jalan) di menu Geo-Map/Geo-Block/Geo-PDF, Aplikasi mengirim koordinat area peta yang sedang Anda lihat ke layanan pihak ketiga Esri (ArcGIS Location Platform), semata-mata untuk mengambil gambar peta yang diminta. Lihat bagian "Layanan Pihak Ketiga" di bawah untuk detail.</p>
+
+  <h2>Data yang Diakses Aplikasi</h2>
+  <p><strong>1. Lokasi (GPS)</strong><br>
+  Aplikasi meminta izin akses lokasi (fine/coarse location) untuk fitur pelacakan posisi dan pengukuran di lapangan saat Aplikasi digunakan secara aktif (foreground). Data lokasi:</p>
+  <ul>
+    <li>Digunakan secara lokal, real-time, di dalam Aplikasi untuk menampilkan posisi Anda dan merekam jejak/pengukuran.</li>
+    <li>Tidak disimpan di server pengembang, dan tidak digunakan untuk iklan atau tujuan analitik.</li>
+    <li>Saat menampilkan basemap Esri, koordinat area peta yang sedang dilihat (bukan riwayat lokasi Anda) dikirim ke Esri — lihat "Layanan Pihak Ketiga".</li>
+    <li>Tidak diakses saat Aplikasi berjalan di latar belakang (background).</li>
+  </ul>
+  <p><strong>2. File yang Anda Unggah (CSV, PDF, GeoTIFF, dsb.)</strong><br>
+  Saat Anda memilih file melalui fitur unggah, Aplikasi membaca file tersebut untuk ditampilkan/diproses di dalam Aplikasi dan menyimpan salinannya di penyimpanan lokal perangkat (IndexedDB) agar dapat diakses kembali tanpa koneksi internet. File-file ini tidak pernah dikirim ke luar perangkat Anda.</p>
+  <p><strong>3. Akun/Login</strong><br>
+  Aplikasi mewajibkan Anda masuk menggunakan akun Google (Google Sign-In) sebelum dapat menggunakan fitur di dalamnya. Saat Anda masuk, Aplikasi menerima nama, alamat email, dan foto profil dari akun Google Anda. Data ini digunakan untuk menampilkan identitas Anda di dalam Aplikasi (misalnya halaman Setting), dan dicatat di Firebase Authentication (layanan dari Google) sehingga pengembang Aplikasi dapat melihat daftar akun yang pernah masuk — digunakan semata-mata untuk keperluan administrasi pengguna, bukan untuk iklan atau dibagikan ke pihak ketiga lain.</p>
+
+  <h2>Layanan Pihak Ketiga: Google Sign-In &amp; Firebase Authentication</h2>
+  <p>Aplikasi menggunakan Google Sign-In untuk proses masuk, dan Firebase Authentication (layanan Google Cloud) untuk menyimpan catatan akun yang telah masuk. Data yang diproses meliputi nama, alamat email, foto profil, ID akun Google, dan waktu masuk terakhir. Data ini tersimpan pada infrastruktur Google dan tunduk pada kebijakan privasi Google: <a href="https://policies.google.com/privacy">policies.google.com/privacy</a></p>
+  <p>Pengembang Aplikasi menggunakan data ini hanya untuk mengetahui siapa saja pengguna terdaftar, tidak untuk tujuan pemasaran atau dibagikan ke pihak ketiga lain.</p>
+
+  <h2>Layanan Pihak Ketiga: Esri (Basemap)</h2>
+  <p>Fitur peta latar belakang (basemap citra satelit dan peta jalan) di menu Geo-Map, Geo-Block, dan Geo-PDF disediakan oleh Esri melalui ArcGIS Location Platform. Setiap kali Anda membuka tampilan basemap, Aplikasi mengirim koordinat area peta yang sedang ditampilkan ke server Esri untuk mengambil gambar (tile) peta tersebut — ini secara tidak langsung mengungkapkan lokasi perkiraan area yang sedang Anda lihat kepada Esri. Data ini tidak disimpan secara permanen oleh Aplikasi, dan pemrosesannya di sisi Esri tunduk pada kebijakan privasi Esri sendiri: <a href="https://www.esri.com/en-us/privacy/privacy-statements/privacy-statement">esri.com/en-us/privacy/privacy-statements/privacy-statement</a></p>
+
+  <h2>Data yang Tidak Dikumpulkan</h2>
+  <p>Selain nama, email, dan foto profil dari Google Sign-In, Aplikasi ini tidak mengumpulkan, menyimpan, atau membagikan:</p>
+  <ul>
+    <li>Nomor telepon atau data pribadi lain di luar yang disebutkan di atas.</li>
+    <li>Riwayat lokasi jangka panjang.</li>
+    <li>Data penggunaan untuk keperluan iklan atau pelacakan pihak ketiga.</li>
+  </ul>
+
+  <h2>Penghapusan Data</h2>
+  <p>Karena seluruh data tersimpan secara lokal, Anda dapat menghapusnya kapan saja dengan menghapus data yang bersangkutan di dalam Aplikasi, atau dengan menghapus (uninstall) Aplikasi dari perangkat Anda — tindakan ini akan menghapus seluruh data secara permanen dari perangkat.</p>
+
+  <h2>Perubahan Kebijakan</h2>
+  <p>Kami dapat memperbarui kebijakan privasi ini dari waktu ke waktu. Perubahan akan tercermin pada tanggal "Terakhir diperbarui" di atas.</p>
+
+  <h2>Kontak</h2>
+  <p>Jika ada pertanyaan mengenai kebijakan privasi ini, silakan hubungi: <a href="mailto:nikkeialmada@gmail.com">nikkeialmada@gmail.com</a></p>
+
+  <div class="lang-divider">English version</div>
+
+  <h1 style="font-size:28px;margin-top:24px;">GEORIVAL App — Privacy Policy</h1>
+  <div class="updated">Last updated: August 28, 2026</div>
+
+  <p>GEORIVAL ("the App") is built to support mining-site monitoring and reporting, as well as other field survey work. This policy explains what data the App accesses and how it is handled.</p>
+
+  <h2>Core Principle</h2>
+  <p>This app has no backend server operated by the developer. All data you upload or create — pit data, GeoPDF maps, notes, and measurement results — is stored entirely in local on-device storage and is never transmitted, uploaded, or synced to any developer-operated server.</p>
+  <p>Exception: to display the basemap (satellite imagery and street map) in the Geo-Map/Geo-Block/Geo-PDF sections, the app sends the coordinates of the map area currently being viewed to a third-party service, Esri (ArcGIS Location Platform), solely to retrieve the requested map imagery. See "Third-Party Services" below for details.</p>
+
+  <h2>Data the App Accesses</h2>
+  <p><strong>Location (GPS):</strong> requested for in-field position tracking and measurement features while the app is actively open (foreground only). Used locally in real time to show your position and record tracks/measurements; never stored on a developer server or used for advertising/analytics. When displaying the Esri basemap, the coordinates of the currently viewed map area (not your location history) are sent to Esri — see "Third-Party Services". Not accessed while the app runs in the background.</p>
+  <p><strong>Files you upload</strong> (CSV, PDF, GeoTIFF, etc.): read to display/process within the app and cached in local device storage (IndexedDB) for offline access. These files never leave your device.</p>
+  <p><strong>Login:</strong> the app requires you to sign in with a Google account (Google Sign-In) before you can use its features. Signing in shares your name, email address, and profile photo from your Google account with the app. This data is used to show your identity within the app (e.g. the Setting page) and is recorded in Firebase Authentication (a Google service) so the developer can see the list of accounts that have signed in — solely for user administration, not for advertising or sharing with other third parties.</p>
+
+  <h2>Third-Party Services: Google Sign-In &amp; Firebase Authentication</h2>
+  <p>The app uses Google Sign-In for login and Firebase Authentication (a Google Cloud service) to keep a record of signed-in accounts. Data processed includes name, email address, profile photo, Google account ID, and last sign-in time. This data is stored on Google's infrastructure and is subject to Google's own privacy policy: <a href="https://policies.google.com/privacy">policies.google.com/privacy</a></p>
+  <p>The developer uses this data only to know who the app's registered users are, not for marketing or sharing with other third parties.</p>
+
+  <h2>Third-Party Services: Esri (Basemap)</h2>
+  <p>The background basemap (satellite imagery and street map) in the Geo-Map, Geo-Block, and Geo-PDF sections is provided by Esri via the ArcGIS Location Platform. Each time you open the basemap view, the app sends the coordinates of the currently displayed map area to Esri's servers to retrieve the corresponding map tiles — this indirectly reveals the approximate location of the area you're viewing to Esri. This data is not permanently stored by the app, and its handling on Esri's side is governed by Esri's own privacy policy: <a href="https://www.esri.com/en-us/privacy/privacy-statements/privacy-statement">esri.com/en-us/privacy/privacy-statements/privacy-statement</a></p>
+
+  <h2>Data Not Collected</h2>
+  <p>Other than the name, email, and profile photo obtained via Google Sign-In, the app does not collect, store, or share: phone numbers or other personal data beyond what's stated above, long-term location history, or usage data for advertising/third-party tracking.</p>
+
+  <h2>Data Deletion</h2>
+  <p>Since all data is local, you can delete it anytime from within the app, or by uninstalling the app — which permanently removes all app data from your device.</p>
+
+  <h2>Contact</h2>
+  <p>For questions about this policy, contact: <a href="mailto:nikkeialmada@gmail.com">nikkeialmada@gmail.com</a></p>
+</div>
+</body>
+</html>
