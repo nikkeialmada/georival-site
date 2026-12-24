@@ -139,6 +139,11 @@
   .phone-screen img{width:100%;height:100%;object-fit:cover;object-position:top;display:block;}
   .phone-notch{position:absolute;top:9px;left:50%;transform:translateX(-50%);width:9px;height:9px;border-radius:50%;background:#000;box-shadow:0 0 0 1.5px rgba(244,241,234,.1);z-index:2;}
   .screen-caption{font-family:var(--font-mono);font-size:12px;color:var(--ink-dim);text-align:center;max-width:190px;line-height:1.4;}
+  /* These renders already include a full 3D phone body/bezel of their own (unlike .phone-mock's
+     flat edge-to-edge screenshots), so they get their own, simpler frame instead of being nested
+     inside .phone-mock's hand-drawn bezel+notch -- doing that would draw a phone-within-a-phone. */
+  .phone-render{width:190px;aspect-ratio:480/1039;border-radius:18px;overflow:hidden;background:#141414;box-shadow:0 20px 45px rgba(0,0,0,.5);}
+  .phone-render img{width:100%;height:100%;object-fit:contain;display:block;}
 
   /* ---- Hero phone: a REAL, working GeoMap demo (Leaflet + satellite tiles) -- Ukur and
      Garis actually work; every other toolbar/floating button opens the download prompt
@@ -459,20 +464,20 @@
   </div>
   <div class="screens-scroll">
     <div class="screen-item">
-      <div class="phone-mock"><div class="phone-screen"><img src="screenshots/home.jpg" alt="Dashboard utama GEORIVAL" loading="lazy" width="560" height="1213"><div class="phone-notch" aria-hidden="true"></div></div></div>
+      <div class="phone-render"><img src="screenshots/home-render.jpg" alt="Dashboard utama GEORIVAL" loading="lazy" width="480" height="1039"></div>
       <div class="screen-caption">Dashboard Utama</div>
     </div>
     <div class="screen-item">
-      <div class="phone-mock"><div class="phone-screen"><img src="screenshots/geoblock.jpg" alt="Block Model dengan visualisasi grade di GeoBlock" loading="lazy" width="560" height="1213"><div class="phone-notch" aria-hidden="true"></div></div></div>
+      <div class="phone-render"><img src="screenshots/geoblock-render.jpg" alt="Block Model dengan visualisasi grade di GeoBlock" loading="lazy" width="480" height="1039"></div>
       <div class="screen-caption">Block Model &amp; Grade</div>
     </div>
     <div class="screen-item">
-      <div class="phone-mock"><div class="phone-screen"><img src="screenshots/geoblock-section.jpg" alt="Penampang section dengan log drillhole" loading="lazy" width="560" height="1213"><div class="phone-notch" aria-hidden="true"></div></div></div>
+      <div class="phone-render"><img src="screenshots/geoblock-section-render.jpg" alt="Penampang section dengan log drillhole" loading="lazy" width="480" height="1039"></div>
       <div class="screen-caption">Penampang &amp; Log Drillhole</div>
     </div>
     <div class="screen-item">
-      <div class="phone-mock"><div class="phone-screen"><img src="screenshots/geopdf.jpg" alt="Peta GeoPDF georeferensi di atas citra satelit" loading="lazy" width="560" height="1213"><div class="phone-notch" aria-hidden="true"></div></div></div>
-      <div class="screen-caption">GeoPDF Georeferensi</div>
+      <div class="phone-render"><img src="screenshots/geopdf-library-render.jpg" alt="Pustaka peta GeoPDF tersimpan untuk dibuka offline" loading="lazy" width="480" height="1039"></div>
+      <div class="screen-caption">Pustaka Peta GeoPDF</div>
     </div>
     <div class="screen-item">
       <div class="phone-mock"><div class="phone-screen"><img src="screenshots/import.jpg" alt="Lapisan DXF IUP, PPKH, dan Jalan Tambang hasil impor" loading="lazy" width="560" height="1213"><div class="phone-notch" aria-hidden="true"></div></div></div>
@@ -483,16 +488,20 @@
       <div class="screen-caption">GeoMap Satelit &amp; Lokasi</div>
     </div>
     <div class="screen-item">
-      <div class="phone-mock"><div class="phone-screen"><img src="screenshots/geomap-tiff.jpg" alt="Citra TIFF yang diimpor menyatu dengan basemap satelit" loading="lazy" width="560" height="1213"><div class="phone-notch" aria-hidden="true"></div></div></div>
-      <div class="screen-caption">Impor Citra TIFF</div>
+      <div class="phone-render"><img src="screenshots/geomap-layer-render.jpg" alt="Panel kelola lapisan import DXF dan citra TIFF di atas basemap satelit" loading="lazy" width="480" height="1039"></div>
+      <div class="screen-caption">Kelola Lapisan &amp; Impor Citra</div>
     </div>
     <div class="screen-item">
-      <div class="phone-mock"><div class="phone-screen"><img src="screenshots/produktivitas.jpg" alt="Menu kalkulator Produktivitas" loading="lazy" width="560" height="1213"><div class="phone-notch" aria-hidden="true"></div></div></div>
+      <div class="phone-render"><img src="screenshots/produktivitas-render.jpg" alt="Menu kalkulator Produktivitas" loading="lazy" width="480" height="1039"></div>
       <div class="screen-caption">Kalkulator Produktivitas</div>
     </div>
     <div class="screen-item">
       <div class="phone-mock"><div class="phone-screen"><img src="screenshots/cycletime.jpg" alt="Stopwatch Cycle Time untuk loading dan hauling" loading="lazy" width="560" height="1213"><div class="phone-notch" aria-hidden="true"></div></div></div>
       <div class="screen-caption">Cycle Time Lapangan</div>
+    </div>
+    <div class="screen-item">
+      <div class="phone-render"><img src="screenshots/klinometer-render.jpg" alt="Klinometer strike dan dip bidang batuan dari sensor HP" loading="lazy" width="480" height="1039"></div>
+      <div class="screen-caption">Klinometer Strike/Dip</div>
     </div>
   </div>
 </section>
