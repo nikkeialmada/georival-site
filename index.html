@@ -324,7 +324,7 @@
         <a class="navlink" href="#fitur">Fitur</a>
         <a class="navlink" href="#tampilan">Tampilan</a>
         <a class="navlink" href="#alur">Cara Kerja</a>
-        <a class="btn btn-solid btn-sm" href="https://play.google.com/store/apps/details?id=com.georival.georival_dashboard" target="_blank" rel="noopener">Unduh Aplikasi</a>
+        <a class="btn btn-solid btn-sm" href="#kontak">Unduh Aplikasi</a>
       </div>
     </nav>
   </div>
@@ -402,7 +402,7 @@
   <div class="demo-modal">
     <h4>Fitur ini ada di aplikasi GEORIVAL</h4>
     <p>Demo di website ini hanya menampilkan <b>Ukur</b> dan <b>Garis</b>. Unduh aplikasinya untuk akses penuh ke Block Model, GeoPDF, Tracking, Import/Export, dan lainnya.</p>
-    <a class="btn btn-solid btn-sm" href="https://play.google.com/store/apps/details?id=com.georival.georival_dashboard" target="_blank" rel="noopener">Unduh Aplikasi</a>
+    <a class="btn btn-solid btn-sm" href="#kontak" id="demoModalDownload">Unduh Aplikasi</a>
     <button type="button" id="demoModalClose" class="demo-modal-close">Tutup</button>
   </div>
 </div>
@@ -675,6 +675,9 @@
   demoModalBackdrop.addEventListener('click', function(e){
     if (e.target === demoModalBackdrop) closeDemoModal();
   });
+  // Close the modal first, THEN let the #kontak anchor jump happen -- otherwise the page scrolls
+  // behind the still-open modal and the user never sees it move.
+  document.getElementById('demoModalDownload').addEventListener('click', closeDemoModal);
 })();
 </script>
 </body>
