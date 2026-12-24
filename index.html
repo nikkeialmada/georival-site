@@ -127,10 +127,20 @@
   .step p{color:var(--ink-dim);font-size:14.5px;line-height:1.6;}
 
   /* ---- Screenshot gallery: real on-device captures, framed like a phone -------*/
-  .screens-scroll{display:flex;gap:28px;overflow-x:auto;padding:8px 4px 28px;margin:0 -4px;scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch;}
+  .screens-carousel{position:relative;}
+  .screens-scroll{display:flex;gap:28px;overflow-x:auto;padding:8px 4px 28px;margin:0 -4px;scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch;touch-action:pan-x;overscroll-behavior-x:contain;}
   .screens-scroll::-webkit-scrollbar{height:7px;}
   .screens-scroll::-webkit-scrollbar-track{background:transparent;}
   .screens-scroll::-webkit-scrollbar-thumb{background:var(--border-strong);border-radius:4px;}
+  /* Explicit prev/next controls alongside native touch-scroll -- a guaranteed way to move the
+     gallery even where a swipe gesture gets eaten by the browser (e.g. iOS Safari's edge-swipe
+     back-navigation competing with a drag that starts too close to the screen edge). */
+  .screens-nav{position:absolute;top:calc(50% - 14px);transform:translateY(-50%);z-index:3;width:38px;height:38px;border-radius:50%;border:1px solid var(--border-strong);background:rgba(20,18,16,.88);color:var(--ink);font-size:18px;line-height:1;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:background .15s ease,opacity .15s ease;padding:0;}
+  .screens-nav:hover{background:rgba(20,18,16,1);}
+  .screens-nav:disabled{opacity:.3;cursor:default;}
+  .screens-nav-prev{left:-6px;}
+  .screens-nav-next{right:-6px;}
+  @media (max-width:560px){.screens-nav-prev{left:-2px;}.screens-nav-next{right:-2px;}}
   .screen-item{flex:0 0 auto;scroll-snap-align:start;display:flex;flex-direction:column;align-items:center;gap:14px;width:190px;}
   .phone-mock{position:relative;width:190px;aspect-ratio:560/1213;border-radius:30px;background:linear-gradient(160deg,#302d29,#0a0908 65%);padding:8px;box-shadow:0 20px 45px rgba(0,0,0,.5),inset 0 0 0 1px rgba(244,241,234,.06);}
   .phone-mock::before{content:"";position:absolute;right:-2px;top:26%;width:3px;height:58px;background:#0a0908;border-radius:2px 0 0 2px;}
@@ -466,7 +476,9 @@
     <h2>Begini tampilannya di HP sungguhan.</h2>
     <p>Semua tangkapan layar di bawah ini diambil langsung dari aplikasi GEORIVAL yang berjalan.</p>
   </div>
-  <div class="screens-scroll">
+  <div class="screens-carousel">
+    <button type="button" class="screens-nav screens-nav-prev" id="screensPrev" aria-label="Lihat tampilan sebelumnya">&#8249;</button>
+    <div class="screens-scroll" id="screensScroll">
     <div class="screen-item">
       <div class="phone-render"><img src="screenshots/home-render.jpg" alt="Dashboard utama GEORIVAL" loading="lazy" width="480" height="1039"></div>
       <div class="screen-caption">Dashboard Utama</div>
@@ -503,6 +515,8 @@
       <div class="phone-render"><img src="screenshots/klinometer-render.jpg" alt="Klinometer strike dan dip bidang batuan dari sensor HP" loading="lazy" width="480" height="1039"></div>
       <div class="screen-caption">Klinometer Strike/Dip</div>
     </div>
+    </div>
+    <button type="button" class="screens-nav screens-nav-next" id="screensNext" aria-label="Lihat tampilan berikutnya">&#8250;</button>
   </div>
 </section>
 
@@ -681,6 +695,34 @@
   // Close the modal first, THEN let the #kontak anchor jump happen -- otherwise the page scrolls
   // behind the still-open modal and the user never sees it move.
   document.getElementById('demoModalDownload').addEventListener('click', closeDemoModal);
+
+  // Screenshot gallery prev/next -- a guaranteed way to move the carousel alongside native touch
+  // scroll, for cases where a swipe gesture gets eaten (e.g. iOS Safari's edge-swipe
+  // back-navigation competing with a drag that starts too close to the screen edge).
+  var screensScroll = document.getElementById('screensScroll');
+  var screensPrev = document.getElementById('screensPrev');
+  var screensNext = document.getElementById('screensNext');
+  if (screensScroll && screensPrev && screensNext){
+    function screensStep(){
+      var item = screensScroll.querySelector('.screen-item');
+      var gap = parseFloat(getComputedStyle(screensScroll).columnGap) || 28;
+      return item ? item.getBoundingClientRect().width + gap : 220;
+    }
+    function updateScreensNavState(){
+      var max = screensScroll.scrollWidth - screensScroll.clientWidth - 2;
+      screensPrev.disabled = screensScroll.scrollLeft <= 2;
+      screensNext.disabled = screensScroll.scrollLeft >= max;
+    }
+    screensPrev.addEventListener('click', function(){
+      screensScroll.scrollBy({left: -screensStep(), behavior: 'smooth'});
+    });
+    screensNext.addEventListener('click', function(){
+      screensScroll.scrollBy({left: screensStep(), behavior: 'smooth'});
+    });
+    screensScroll.addEventListener('scroll', updateScreensNavState, {passive: true});
+    window.addEventListener('resize', updateScreensNavState);
+    updateScreensNavState();
+  }
 })();
 </script>
 </body>
